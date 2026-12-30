@@ -1,0 +1,201 @@
+---
+import '../styles/global.css';
+import '../styles/typer.css';
+import Icon from '../components/Icon.astro';
+import UiLanguage from '../components/UiLanguage.astro';
+import { SOCIAL } from '../site';
+import Logo from '../components/Logo.astro';
+import { translator } from '../i18n';
+import { dirOf } from '../i18n/locales';
+import { guides } from '../i18n/guides';
+import { textPages } from '../i18n/pages';
+import { ldJson, website } from '../i18n/structured';
+
+export type Section = 'test' | 'lessons' | 'practice' | 'books' | 'games' | 'stats' | 'settings';
+interface Props {
+  lang: string;
+  dir?: 'ltr' | 'rtl';
+  title: string;
+  description: string;
+  heading?: string;
+  section?: Section;
+  noindex?: boolean;
+  ownLanguages?: boolean;
+  data?: Record<string, unknown>[];
+  back?: { href: string; label: string };
+  fixedTheme?: string;
+}
+const {
+  lang,
+  dir = dirOf(lang),
+  title,
+  description,
+  heading,
+  section,
+  noindex,
+  ownLanguages,
+  data = [],
+  back,
+  fixedTheme,
+} = Astro.props;
+const t = translator(lang);
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const base = `/${lang}/`;
+const things = Astro.url.pathname === base ? [website(url, lang, description), ...data] : data;
+const texts = await textPages(lang);
+const hasGuides = (await guides(lang)).length > 0;
+const nav: { id: Section; label: string; href: string }[] = [
+  { id: 'test', label: t('nav.test'), href: base },
+  { id: 'lessons', label: t('nav.lessons'), href: `${base}lessons/` },
+  { id: 'practice', label: t('nav.practice'), href: `${base}practice/` },
+  { id: 'books', label: t('nav.books'), href: `${base}books/` },
+  { id: 'games', label: t('nav.games'), href: `${base}games/` },
+  { id: 'stats', label: t('nav.stats'), href: `${base}stats/` },
+  { id: 'settings', label: t('nav.settings'), href: `${base}settings/` },
+];
+---
+
+<!doctype html>
+<html lang={lang} dir={dir} data-theme={fixedTheme} data-fixed-theme={fixedTheme}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {!noindex && (
+      <>
+        <link rel="canonical" href={url} />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="QuoteTyping" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={url} />
+        <meta property="og:image" content={new URL(`/og/${lang}.jpg`, Astro.site).href} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:card" content="summary_large_image" />
+        {things.length > 0 && <script type="application/ld+json" set:html={ldJson(things)} />}
+      </>
+    )}
+    <title>{title}</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href={`/${lang}/manifest.webmanifest`} />
+    <meta name="theme-color" content="#2a211c" />
+    <script is:inline>
+      // Apply the saved theme before the first paint (no flash of the default theme).
+      try {
+        const t = localStorage.getItem('qt-theme');
+        const root = document.documentElement;
+        if (t && !root.dataset.fixedTheme) root.dataset.theme = t;
+      } catch {
+        // Storage blocked: keep the default theme.
+      }
+    </script>
+  </head>
+  <body>
+    <nav class="side" aria-label={t('nav.main')}>
+      <a href={base} aria-label="QuoteTyping" class="home">
+        <Logo />
+      </a>
+      {nav.map((n) => (
+        <a href={n.href} aria-current={n.id === section ? 'page' : undefined}>
+          <Icon name={n.id} />
+          <span>{n.label}</span>
+        </a>
+      ))}
+    </nav>
+    <div class="page">
+      <header class="top">
+        {back ? (
+          <a class="back" href={back.href}>
+            <Icon name="next" />
+            {back.label}
+          </a>
+        ) : (
+          <h1>{heading ?? title}</h1>
+        )}
+        <div class="row">
+          <slot name="header" />
+          <UiLanguage locale={lang} home={ownLanguages} />
+        </div>
+      </header>
+      <main>
+        <slot />
+      </main>
+      <footer class="foot">
+        <slot name="footer" />
+        <nav aria-label={t('foot.pages')}>
+          {hasGuides && (
+            <a
+              href={`${base}guides/`}
+              aria-current={Astro.url.pathname === `${base}guides/` ? 'page' : undefined}
+            >
+              {t('guides.link')}
+            </a>
+          )}
+          {texts.map(({ slug, lang: textLang, entry }) => (
+            <a
+              href={`${base}${slug}/`}
+              lang={textLang === lang ? undefined : textLang}
+              aria-current={Astro.url.pathname === `${base}${slug}/` ? 'page' : undefined}
+            >
+              {entry.data.link ?? entry.data.title}
+            </a>
+          ))}
+        </nav>
+        <ul class="social" aria-label={t('foot.social')}>
+          {SOCIAL.map((s) => (
+            <li>
+              {s.url ? (
+                <a href={s.url} rel="noopener me" title={s.name}>
+                  <Icon name={s.id} label={s.name} />
+                </a>
+              ) : (
+                <span title={s.name}>
+                  <Icon name={s.id} label={s.name} />
+                </span>
+              )}
+            </li>
+          ))}
+        </ul>
+        {/* Required by the JMdict licence while Japanese words with their readings are on screen. */}
+        <p class="credit" data-credit="ja" hidden>
+          {t('foot.jaReadings')}:{' '}
+          <a href="https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project" lang="en">
+            JMdict
+          </a>{' '}
+          (EDRDG),{' '}
+          <a href="https://www.edrdg.org/edrdg/licence.html" lang="en">
+            CC BY-SA 4.0
+          </a>
+        </p>
+        <div class="rights">
+          <p>{t('foot.free')}</p>
+          <p>{t('foot.rights', { year: String(new Date().getFullYear()) })}</p>
+        </div>
+      </footer>
+    </div>
+    <script>
+      import { applySettings } from '../app/apply';
+      import { getStore } from '../app/store';
+      import { paintTab } from '../app/tab-icon';
+
+      const store = getStore();
+      applySettings(store.settings());
+      paintTab();
+      store.onSettings((s) => {
+        applySettings(s);
+        paintTab();
+      });
+      // The JMdict credit, while Japanese is practiced (a new visitor on /ja/ practices it too).
+      const credit = () => {
+        const lang = store.settings().lang || document.documentElement.lang.split('-')[0];
+        for (const el of document.querySelectorAll<HTMLElement>('[data-credit]'))
+          el.hidden = el.dataset['credit'] !== lang;
+      };
+      credit();
+      store.onSettings(credit);
+    </script>
+  </body>
+</html>

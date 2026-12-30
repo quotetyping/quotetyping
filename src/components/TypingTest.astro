@@ -1,0 +1,78 @@
+---
+import { translator } from '../i18n';
+import PracticePicker from './PracticePicker.astro';
+import TyperPanel from './TyperPanel.astro';
+
+interface Props {
+  locale: string;
+}
+const { locale } = Astro.props;
+const t = translator(locale);
+---
+
+<section class="test" id="test" data-locale={locale}>
+  <div class="row toolbar">
+    <PracticePicker locale={locale} lists />
+    <div class="seg" id="modes" role="radiogroup" aria-label={t('test.modes')}></div>
+    <div class="seg" id="lengths" role="radiogroup" aria-label={t('test.length')}></div>
+    <button type="button" class="pill" data-act="punct" aria-pressed="false" hidden>
+      {t('test.punct')}
+    </button>
+    <button type="button" class="pill" data-act="nums" aria-pressed="false" hidden>
+      {t('test.nums')}
+    </button>
+    <div class="row" id="book-nav" hidden>
+      <select class="field select" id="book" aria-label={t('books.book')}></select>
+      <div class="seg">
+        <button type="button" data-act="prev" aria-label={t('books.prev')}>
+          ‹
+        </button>
+        <a id="passage" href={`/${locale}/books/`}></a>
+        <button type="button" data-act="next-passage" aria-label={t('books.next')}>
+          ›
+        </button>
+      </div>
+    </div>
+    <select class="field select" id="code" aria-label={t('code.language')} hidden></select>
+    <button type="button" class="pill" id="edit-btn" data-act="edit" hidden>
+      {t('custom.edit')}
+    </button>
+  </div>
+  <p class="note" id="reading-note" hidden>
+    {t('test.readingOnly')}
+  </p>
+
+  <TyperPanel locale={locale}>
+    <button slot="message" type="button" class="pill" data-act="edit">
+      {t('custom.edit')}
+    </button>
+    <div slot="editor" id="editor" class="editor" hidden>
+      <textarea
+        class="field"
+        rows="8"
+        maxlength="20000"
+        spellcheck="false"
+        placeholder={t('custom.placeholder')}
+      ></textarea>
+      <div class="row">
+        <button type="button" class="btn pri" data-act="save">
+          {t('custom.save')}
+        </button>
+        <button type="button" class="btn" data-act="cancel">
+          {t('custom.cancel')}
+        </button>
+      </div>
+    </div>
+  </TyperPanel>
+</section>
+
+<script>
+  import { start } from '../app/start';
+  import { getStore } from '../app/store';
+  import { TestPage } from '../app/test';
+
+  void start(
+    document.getElementById('test'),
+    (root, locale) => new TestPage(root, getStore(), locale),
+  );
+</script>

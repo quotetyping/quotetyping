@@ -1,0 +1,49 @@
+---
+import { LOCALES } from '../i18n/locales';
+import { translator } from '../i18n';
+import Icon from './Icon.astro';
+
+interface Props {
+  locale: string;
+  home?: boolean | undefined;
+}
+const { locale, home } = Astro.props;
+const t = translator(locale);
+const current = LOCALES.find((l) => l.id === locale) ?? LOCALES[0];
+const path = Astro.url.pathname.split('/').slice(2).join('/');
+const own = !home && LOCALES.some((l) => Astro.url.pathname.startsWith(`/${l.id}/`));
+const href = (id: string) => (own || id === locale ? `/${id}/${path}` : `/${id}/`);
+---
+
+<details class="ui-lang">
+  <summary aria-label={`${t('nav.language')}: ${current?.name}`}>
+    <Icon name="globe" />
+    <span>{current?.name}</span>
+  </summary>
+  <ul>
+    {LOCALES.map((l) => (
+      <li>
+        <a
+          href={href(l.id)}
+          lang={l.id}
+          hreflang={l.id}
+          aria-current={l.id === locale ? 'true' : undefined}
+        >
+          {l.name}
+        </a>
+      </li>
+    ))}
+  </ul>
+</details>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('.ui-lang');
+  document.addEventListener('click', (e) => {
+    if (menu?.open && !menu.contains(e.target as Node)) menu.open = false;
+  });
+  menu?.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    menu.open = false;
+    menu.querySelector('summary')?.focus();
+  });
+</script>

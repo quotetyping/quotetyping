@@ -1,0 +1,42 @@
+[
+ {
+  "language": "c",
+  "count": 25
+ },
+ {
+  "language": "cpp",
+  "count": 25
+ },
+ {
+  "language": "csharp",
+  "count": 25
+ },
+ {
+  "language": "go",
+  "count": 25
+ },
+ {
+  "language": "java",
+  "count": 25
+ },
+ {
+  "language": "javascript",
+  "count": 25
+ },
+ {
+  "language": "php",
+  "count": 25
+ },
+ {
+  "language": "python",
+  "count": 32
+ },
+ {
+  "language": "rust",
+  "count": 25
+ },
+ {
+  "language": "typescript",
+  "count": 25
+ }
+]

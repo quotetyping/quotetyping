@@ -1,0 +1,41 @@
+---
+import { SOURCE_LOCALE, translator } from '../../../i18n';
+import Doc from '../../../components/Doc.astro';
+import { languagePages } from '../../../i18n/languages';
+import Base from '../../../layouts/Base.astro';
+
+export const getStaticPaths = () => [{ params: { locale: SOURCE_LOCALE } }];
+const { locale } = Astro.params;
+const t = translator(locale);
+const names = new Intl.DisplayNames([locale], { type: 'language' });
+const pages = (await languagePages(locale))
+  .map((p) => ({
+    ...p,
+    name: names.of(p.lang) ?? p.lang,
+    native: new Intl.DisplayNames([p.lang], { type: 'language' }).of(p.lang) ?? '',
+  }))
+  .sort((a, b) => a.name.localeCompare(b.name, locale));
+---
+
+<Base
+  lang={locale}
+  title={`${t('typing.title')} · QuoteTyping`}
+  description={t('typing.description')}
+  back={{ href: `/${locale}/`, label: 'QuoteTyping' }}
+  ownLanguages
+>
+  <Doc {locale} title={t('typing.title')} lead={t('typing.intro')} icon="globe">
+    <ul class="languages">
+      {pages.map((p) => (
+        <li>
+          <a href={`/${locale}/typing/${p.slug}/`}>
+            <b>{p.name}</b>
+            {p.native.toLowerCase() !== p.name.toLowerCase() && (
+              <small lang={p.lang}>{p.native}</small>
+            )}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </Doc>
+</Base>

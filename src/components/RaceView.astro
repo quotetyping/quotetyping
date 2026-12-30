@@ -1,0 +1,51 @@
+---
+import { translator } from '../i18n';
+import PracticePicker from './PracticePicker.astro';
+import TyperPanel from './TyperPanel.astro';
+
+interface Props {
+  locale: string;
+}
+const { locale } = Astro.props;
+const t = translator(locale);
+---
+
+<section class="test race" id="race" data-locale={locale}>
+  <div class="row toolbar">
+    <PracticePicker locale={locale} />
+    <a class="pill" href={`/${locale}/games/`}>
+      {t('games.all')}
+    </a>
+    <button type="button" class="pill" data-act="new">
+      {t('race.new')}
+    </button>
+  </div>
+  <p class="race-note" id="race-note"></p>
+  <div class="lanes" aria-hidden="true">
+    <div id="my-lane">
+      <span>{t('race.you')}</span>
+      <div class="bar">
+        <i></i>
+      </div>
+    </div>
+    <div id="ghost-lane" hidden>
+      <span>{t('race.ghost')}</span>
+      <div class="bar">
+        <i></i>
+      </div>
+    </div>
+  </div>
+  <TyperPanel locale={locale} hint="race.keysHint" next="race.new" fresh={false}>
+    <p slot="verdict" class="verdict" id="verdict" role="status"></p>
+  </TyperPanel>
+</section>
+
+<script>
+  import { RacePage } from '../app/race-page';
+  import { start } from '../app/start';
+  import { getStore } from '../app/store';
+
+  void start(document.getElementById('race'), (root, locale) =>
+    new RacePage(root, getStore(), locale).load(),
+  );
+</script>

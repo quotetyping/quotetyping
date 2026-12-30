@@ -1,0 +1,1 @@
+{"lang":"ru","name":"Russian","native":"русский","dir":"ltr","layouts":["ru-windows","ru-macos","ru-macos-extended","ru-macos-qwerty","ru-windows-legacy","ru-windows-phonetic"],"words":[{"tier":200,"file":"words-200.json","count":200},{"tier":1000,"file":"words-1000.json","count":1000},{"tier":5000,"file":"words-5000.json","count":7020}],"texts":{"count":2400}}

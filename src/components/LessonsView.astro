@@ -1,0 +1,59 @@
+---
+import { translator } from '../i18n';
+import PracticePicker from './PracticePicker.astro';
+import TyperPanel from './TyperPanel.astro';
+
+interface Props {
+  locale: string;
+}
+const { locale } = Astro.props;
+const t = translator(locale);
+---
+
+<div id="lessons" data-locale={locale}>
+  <div class="row toolbar picker-row">
+    <PracticePicker locale={locale} />
+  </div>
+  <section class="test" id="course">
+    <div class="lessons-head">
+      <div class="bar">
+        <i></i>
+      </div>
+      <span id="course-progress"></span>
+      <button type="button" class="btn pri" data-act="continue">
+        {t('lessons.start')}
+      </button>
+    </div>
+    <p class="note" id="course-note" hidden></p>
+    <div id="course-list"></div>
+  </section>
+
+  <section class="test" id="lesson" hidden>
+    <div class="row toolbar">
+      <button type="button" class="pill" data-act="list">
+        {t('lessons.all')}
+      </button>
+    </div>
+    <div class="theory">
+      <h2 id="lesson-title"></h2>
+      <p id="lesson-text"></p>
+      <ul class="new-keys" id="lesson-keys" aria-label={t('lessons.newKeys')}></ul>
+    </div>
+    <TyperPanel locale={locale} hint="test.keysHintText">
+      <p slot="verdict" class="verdict" id="verdict" role="status"></p>
+      <button slot="actions" type="button" class="btn" data-act="list">
+        {t('lessons.all')}
+      </button>
+    </TyperPanel>
+  </section>
+</div>
+
+<script>
+  import { LessonsPage } from '../app/lessons-page';
+  import { start } from '../app/start';
+  import { getStore } from '../app/store';
+
+  void start(document.getElementById('lessons'), (root, locale) =>
+    new LessonsPage(root, getStore(), locale).load(),
+  );
+</script>

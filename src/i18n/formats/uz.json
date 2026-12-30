@@ -1,0 +1,105 @@
+{
+  "names": {
+    "af": "afrikaans",
+    "ar": "arab",
+    "az": "ozarbayjon",
+    "be": "belarus",
+    "bg": "bolgar",
+    "bn": "bengal",
+    "ca": "katalan",
+    "cs": "chex",
+    "da": "dan",
+    "de": "nemischa",
+    "el": "grek",
+    "en": "inglizcha",
+    "eo": "esperanto",
+    "es": "ispancha",
+    "et": "estoncha",
+    "fa": "fors",
+    "fi": "fincha",
+    "fil": "filipincha",
+    "fr": "fransuzcha",
+    "gu": "gujarot",
+    "he": "ivrit",
+    "hi": "hind",
+    "hr": "xorvat",
+    "hu": "venger",
+    "hy": "arman",
+    "id": "indonez",
+    "is": "island",
+    "it": "italyan",
+    "ja": "yapon",
+    "ka": "gruzincha",
+    "kk": "qozoqcha",
+    "ko": "koreyscha",
+    "la": "lotincha",
+    "lt": "litva",
+    "lv": "latishcha",
+    "mk": "makedon",
+    "mn": "mongol",
+    "mr": "maratxi",
+    "ms": "malay",
+    "nb": "norveg-bokmal",
+    "nl": "niderland",
+    "pl": "polyakcha",
+    "pt": "portugalcha",
+    "ro": "rumincha",
+    "ru": "ruscha",
+    "sk": "slovakcha",
+    "sl": "slovencha",
+    "sq": "alban",
+    "sr": "serbcha",
+    "sv": "shved",
+    "sw": "suaxili",
+    "ta": "tamil",
+    "te": "telugu",
+    "th": "tay",
+    "tr": "turk",
+    "uk": "ukrain",
+    "ur": "urdu",
+    "uz": "o‘zbek",
+    "vi": "vyetnam",
+    "zh": "xitoy",
+    "zh-Hant": "xitoy (an’anaviy)"
+  },
+  "dates": {
+    "long": {
+      "pattern": "{d}-{m}, {y}",
+      "months": [
+        "yanvar",
+        "fevral",
+        "mart",
+        "aprel",
+        "may",
+        "iyun",
+        "iyul",
+        "avgust",
+        "sentabr",
+        "oktabr",
+        "noyabr",
+        "dekabr"
+      ]
+    },
+    "medium": {
+      "pattern": "{d}-{m}, {y}, {time}",
+      "months": ["yan", "fev", "mar", "apr", "may", "iyn", "iyl", "avg", "sen", "okt", "noy", "dek"]
+    }
+  },
+  "decimal": ",",
+  "group": " ",
+  "groupFrom": 1000,
+  "units": {
+    "second": {
+      "other": "{n} s",
+      "one": "{n} s"
+    },
+    "minute": {
+      "other": "{n} daq.",
+      "one": "{n} daq."
+    },
+    "hour": {
+      "other": "{n} soat",
+      "one": "{n} soat"
+    }
+  }
+}

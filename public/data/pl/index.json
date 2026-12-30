@@ -1,0 +1,1 @@
+{"lang":"pl","name":"Polish","native":"polski","dir":"ltr","layouts":["pl-windows-extended","pl-macos","pl-macos-extended","pl-windows"],"words":[{"tier":200,"file":"words-200.json","count":200},{"tier":1000,"file":"words-1000.json","count":1000},{"tier":5000,"file":"words-5000.json","count":5442}],"texts":{"count":2399}}

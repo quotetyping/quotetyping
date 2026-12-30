@@ -1,0 +1,69 @@
+---
+import Doc, { type DocKind } from '../../components/Doc.astro';
+import Icon, { type IconName } from '../../components/Icon.astro';
+import Wallets from '../../components/Wallets.astro';
+import Base from '../../layouts/Base.astro';
+import { EMAIL } from '../../site';
+import { loadCatalog, SOURCE_LOCALE } from '../../i18n';
+import { LOCALES } from '../../i18n/locales';
+import { languagePages } from '../../i18n/languages';
+import { textPages, type TextPage } from '../../i18n/pages';
+
+export async function getStaticPaths() {
+  const all = await Promise.all(
+    LOCALES.map(async ({ id }) =>
+      (await textPages(id)).map((page) => ({
+        params: { locale: id, page: page.slug },
+        props: { page },
+      })),
+    ),
+  );
+  return all.flat();
+}
+interface Props {
+  page: TextPage;
+}
+const { locale } = Astro.params;
+const { slug, entry, lang, needs } = Astro.props.page;
+await loadCatalog(locale);
+const { title } = entry.data;
+const own =
+  slug === 'about' && locale !== SOURCE_LOCALE ? (await languagePages(locale))[0] : undefined;
+const LOOK: Record<string, { icon: IconName; kind?: DocKind }> = {
+  about: { icon: 'info', kind: 'cards' },
+  faq: { icon: 'question', kind: 'faq' },
+  'keyboard-shortcuts': { icon: 'keyboard', kind: 'keys' },
+  contact: { icon: 'mail', kind: 'cards' },
+  support: { icon: 'heart', kind: 'cards' },
+  privacy: { icon: 'shield' },
+  terms: { icon: 'paper' },
+  accessibility: { icon: 'person' },
+  'whats-new': { icon: 'star', kind: 'news' },
+};
+const { icon, kind } = LOOK[slug] ?? { icon: 'paper' as const };
+const html = entry.rendered?.html;
+---
+
+<Base
+  lang={locale}
+  title={title.includes('QuoteTyping') ? title : `${title} · QuoteTyping`}
+  description={entry.data.description}
+  back={{ href: `/${locale}/`, label: 'QuoteTyping' }}
+>
+  <Doc {locale} {lang} {title} lead={entry.data.description} {icon} {kind} {html}>
+    {needs === 'email' && (
+      <p slot="actions" class="start">
+        <a class="btn pri" href={`mailto:${EMAIL}`}>
+          {EMAIL}
+        </a>
+      </p>
+    )}
+    {needs === 'wallets' && <Wallets slot="before" locale={locale} />}
+    {own && (
+      <a class="doc-next" href={`/${locale}/typing/${own.slug}/`}>
+        <b>{own.entry.data.title}</b>
+        <Icon name="next" />
+      </a>
+    )}
+  </Doc>
+</Base>

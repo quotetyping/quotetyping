@@ -1,0 +1,105 @@
+{
+  "names": {
+    "af": "afrikaans",
+    "ar": "ərəb",
+    "az": "azərbaycan",
+    "be": "belarus",
+    "bg": "bolqar",
+    "bn": "benqal",
+    "ca": "katalan",
+    "cs": "çex",
+    "da": "danimarka",
+    "de": "alman",
+    "el": "yunan",
+    "en": "ingilis",
+    "eo": "esperanto",
+    "es": "ispan",
+    "et": "eston",
+    "fa": "fars",
+    "fi": "fin",
+    "fil": "filippin",
+    "fr": "fransız",
+    "gu": "qucarat",
+    "he": "ivrit",
+    "hi": "hind",
+    "hr": "xorvat",
+    "hu": "macar",
+    "hy": "erməni",
+    "id": "indoneziya",
+    "is": "island",
+    "it": "italyan",
+    "ja": "yapon",
+    "ka": "gürcü",
+    "kk": "qazax",
+    "ko": "koreya",
+    "la": "latın",
+    "lt": "litva",
+    "lv": "latış",
+    "mk": "makedon",
+    "mn": "monqol",
+    "mr": "marathi",
+    "ms": "malay",
+    "nb": "bokmal norveç",
+    "nl": "holland",
+    "pl": "polyak",
+    "pt": "portuqal",
+    "ro": "rumın",
+    "ru": "rus",
+    "sk": "slovak",
+    "sl": "sloven",
+    "sq": "alban",
+    "sr": "serb",
+    "sv": "isveç",
+    "sw": "suahili",
+    "ta": "tamil",
+    "te": "teluqu",
+    "th": "tay",
+    "tr": "türk",
+    "uk": "ukrayna",
+    "ur": "urdu",
+    "uz": "özbək",
+    "vi": "vyetnam",
+    "zh": "çin",
+    "zh-Hant": "ənənəvi çin"
+  },
+  "dates": {
+    "long": {
+      "pattern": "{d} {m} {y}",
+      "months": [
+        "yanvar",
+        "fevral",
+        "mart",
+        "aprel",
+        "may",
+        "iyun",
+        "iyul",
+        "avqust",
+        "sentyabr",
+        "oktyabr",
+        "noyabr",
+        "dekabr"
+      ]
+    },
+    "medium": {
+      "pattern": "{d} {m} {y}, {time}",
+      "months": ["yan", "fev", "mar", "apr", "may", "iyn", "iyl", "avq", "sen", "okt", "noy", "dek"]
+    }
+  },
+  "decimal": ",",
+  "group": ".",
+  "groupFrom": 1000,
+  "units": {
+    "second": {
+      "other": "{n} san",
+      "one": "{n} san"
+    },
+    "minute": {
+      "other": "{n} dəq",
+      "one": "{n} dəq"
+    },
+    "hour": {
+      "other": "{n} saat",
+      "one": "{n} saat"
+    }
+  }
+}

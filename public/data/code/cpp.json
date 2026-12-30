@@ -1,0 +1,30 @@
+{
+ "language": "cpp",
+ "snippets": [
+  "#include <iostream>\n\nint main() {\n    std::cout << \"Hello, world!\" << std::endl;\n    return 0;\n}",
+  "std::vector<int> numbers{3, 1, 4, 1, 5, 9};\n\nint total() {\n    return std::accumulate(numbers.begin(), numbers.end(), 0);\n}",
+  "template <typename T>\nT clamp_value(T value, T low, T high) {\n    return std::max(low, std::min(value, high));\n}",
+  "class Counter {\npublic:\n    void increment() { ++value_; }\n    int value() const { return value_; }\n\nprivate:\n    int value_ = 0;\n};",
+  "std::map<std::string, int> count_words(std::istream& in) {\n    std::map<std::string, int> counts;\n    std::string word;\n    while (in >> word) {\n        ++counts[word];\n    }\n    return counts;\n}",
+  "struct Shape {\n    virtual ~Shape() = default;\n    virtual double area() const = 0;\n};\n\nstruct Circle : Shape {\n    double radius = 1.0;\n    double area() const override { return 3.14159 * radius * radius; }\n};",
+  "void sort_by_length(std::vector<std::string>& words) {\n    std::sort(words.begin(), words.end(),\n        [](const auto& a, const auto& b) { return a.size() < b.size(); });\n}",
+  "std::unique_ptr<int[]> make_squares(std::size_t count) {\n    auto squares = std::make_unique<int[]>(count);\n    for (std::size_t i = 0; i < count; ++i) {\n        squares[i] = static_cast<int>(i * i);\n    }\n    return squares;\n}",
+  "std::optional<int> parse_int(const std::string& text) {\n    try {\n        return std::stoi(text);\n    } catch (const std::exception&) {\n        return std::nullopt;\n    }\n}",
+  "bool is_palindrome(std::string_view text) {\n    return std::equal(text.begin(), text.begin() + text.size() / 2,\n        text.rbegin());\n}",
+  "struct Point {\n    double x{};\n    double y{};\n\n    Point operator+(const Point& other) const {\n        return {x + other.x, y + other.y};\n    }\n    bool operator==(const Point&) const = default;\n};",
+  "void print_scores(const std::map<std::string, int>& scores) {\n    for (const auto& [name, score] : scores) {\n        std::cout << name << \": \" << score << '\\n';\n    }\n}",
+  "std::string join(const std::vector<std::string>& parts, char separator) {\n    std::string result;\n    for (const auto& part : parts) {\n        if (!result.empty()) result += separator;\n        result += part;\n    }\n    return result;\n}",
+  "constexpr int fibonacci(int n) {\n    return n < 2 ? n : fibonacci(n - 1) + fibonacci(n - 2);\n}\n\nstatic_assert(fibonacci(10) == 55);",
+  "enum class Level { Debug, Info, Error };\n\nstd::ostream& operator<<(std::ostream& out, Level level) {\n    switch (level) {\n        case Level::Debug: return out << \"debug\";\n        case Level::Info: return out << \"info\";\n        case Level::Error: return out << \"error\";\n    }\n    return out;\n}",
+  "std::vector<int> read_numbers(const std::string& path) {\n    std::ifstream file(path);\n    if (!file) {\n        throw std::runtime_error(\"cannot open \" + path);\n    }\n    return {std::istream_iterator<int>(file), {}};\n}",
+  "void remove_negative(std::vector<int>& items) {\n    std::erase_if(items, [](int n) { return n < 0; });\n}",
+  "int roll_dice() {\n    static std::mt19937 engine{std::random_device{}()};\n    std::uniform_int_distribution<int> dice(1, 6);\n    return dice(engine);\n}",
+  "template <typename T>\nclass Stack {\npublic:\n    void push(T item) { items_.push_back(std::move(item)); }\n    const T& top() const { return items_.back(); }\n    void pop() { items_.pop_back(); }\n    bool empty() const { return items_.empty(); }\n\nprivate:\n    std::vector<T> items_;\n};",
+  "void run_in_background() {\n    std::thread worker([] {\n        std::this_thread::sleep_for(std::chrono::milliseconds(50));\n        std::cout << \"done\\n\";\n    });\n    worker.join();\n}",
+  "bool contains(const std::set<std::string>& names, const std::string& name) {\n    if (auto it = names.find(name); it != names.end()) {\n        return true;\n    }\n    return false;\n}",
+  "namespace geometry {\n    inline constexpr double pi = 3.141592653589793;\n\n    double to_radians(double degrees) {\n        return degrees * pi / 180.0;\n    }\n}",
+  "template <typename... Args>\nauto sum(Args... args) {\n    return (args + ... + 0);\n}\n\nint six = sum(1, 2, 3);",
+  "std::function<int()> make_counter(int start) {\n    return [value = start]() mutable { return value++; };\n}",
+  "std::mutex guard;\nlong shared_total = 0;\n\nvoid add(long amount) {\n    std::lock_guard<std::mutex> lock(guard);\n    shared_total += amount;\n}"
+ ]
+}

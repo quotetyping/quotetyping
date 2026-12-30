@@ -1,0 +1,1 @@
+{"lang":"hu","name":"Hungarian","native":"magyar","dir":"ltr","layouts":["hu-windows","hu-macos","hu-macos-qwerty","hu-windows-101key"],"words":[{"tier":200,"file":"words-200.json","count":200},{"tier":1000,"file":"words-1000.json","count":1000},{"tier":5000,"file":"words-5000.json","count":6375}],"texts":{"count":2359}}

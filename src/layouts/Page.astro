@@ -1,0 +1,30 @@
+---
+import Base, { type Section } from './Base.astro';
+import { loadCatalog, translator, type MessageKey } from '../i18n';
+
+interface Props {
+  locale: string;
+  page: PageId;
+  section: Section;
+}
+type PageId = MessageKey extends infer K
+  ? K extends `page.${infer P}.heading`
+    ? P
+    : never
+  : never;
+
+const { locale, page, section } = Astro.props;
+await loadCatalog(locale);
+const t = translator(locale);
+const heading = t(`page.${page}.heading`);
+---
+
+<Base
+  lang={locale}
+  title={page === 'test' ? `${t('page.test.title')} · QuoteTyping` : `${heading} · QuoteTyping`}
+  {heading}
+  {section}
+  description={t(`page.${page}.description`)}
+>
+  <slot />
+</Base>

@@ -1,0 +1,12 @@
+---
+import Page from '../../../layouts/Page.astro';
+import GamesView from '../../../components/GamesView.astro';
+import { localePaths } from '../../../i18n/locales';
+
+export const getStaticPaths = localePaths;
+const { locale } = Astro.params;
+---
+
+<Page locale={locale} page="games" section="games">
+  <GamesView locale={locale} />
+</Page>

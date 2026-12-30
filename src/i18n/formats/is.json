@@ -1,0 +1,118 @@
+{
+  "names": {
+    "af": "afríkanska",
+    "ar": "arabíska",
+    "az": "aserska",
+    "be": "hvítrússneska",
+    "bg": "búlgarska",
+    "bn": "bengalska",
+    "ca": "katalónska",
+    "cs": "tékkneska",
+    "da": "danska",
+    "de": "þýska",
+    "el": "gríska",
+    "en": "enska",
+    "eo": "esperantó",
+    "es": "spænska",
+    "et": "eistneska",
+    "fa": "persneska",
+    "fi": "finnska",
+    "fil": "filippseyska",
+    "fr": "franska",
+    "gu": "gújaratí",
+    "he": "hebreska",
+    "hi": "hindí",
+    "hr": "króatíska",
+    "hu": "ungverska",
+    "hy": "armenska",
+    "id": "indónesíska",
+    "is": "íslenska",
+    "it": "ítalska",
+    "ja": "japanska",
+    "ka": "georgíska",
+    "kk": "kasakska",
+    "ko": "kóreska",
+    "la": "latína",
+    "lt": "litháíska",
+    "lv": "lettneska",
+    "mk": "makedónska",
+    "mn": "mongólska",
+    "mr": "maratí",
+    "ms": "malaíska",
+    "nb": "norskt bókmál",
+    "nl": "hollenska",
+    "pl": "pólska",
+    "pt": "portúgalska",
+    "ro": "rúmenska",
+    "ru": "rússneska",
+    "sk": "slóvakíska",
+    "sl": "slóvenska",
+    "sq": "albanska",
+    "sr": "serbneska",
+    "sv": "sænska",
+    "sw": "svahílí",
+    "ta": "tamílska",
+    "te": "telúgú",
+    "th": "taílenska",
+    "tr": "tyrkneska",
+    "uk": "úkraínska",
+    "ur": "úrdú",
+    "uz": "úsbekska",
+    "vi": "víetnamska",
+    "zh": "kínverska",
+    "zh-Hant": "kínverska (hefðbundin)"
+  },
+  "dates": {
+    "long": {
+      "pattern": "{d}. {m} {y}",
+      "months": [
+        "janúar",
+        "febrúar",
+        "mars",
+        "apríl",
+        "maí",
+        "júní",
+        "júlí",
+        "ágúst",
+        "september",
+        "október",
+        "nóvember",
+        "desember"
+      ]
+    },
+    "medium": {
+      "pattern": "{d}. {m} {y}, {time}",
+      "months": [
+        "jan.",
+        "feb.",
+        "mar.",
+        "apr.",
+        "maí",
+        "jún.",
+        "júl.",
+        "ágú.",
+        "sep.",
+        "okt.",
+        "nóv.",
+        "des."
+      ]
+    }
+  },
+  "decimal": ",",
+  "group": ".",
+  "groupFrom": 1000,
+  "units": {
+    "second": {
+      "other": "{n} sek.",
+      "one": "{n} sek."
+    },
+    "minute": {
+      "other": "{n} mín.",
+      "one": "{n} mín."
+    },
+    "hour": {
+      "other": "{n} klst.",
+      "one": "{n} klst."
+    }
+  }
+}

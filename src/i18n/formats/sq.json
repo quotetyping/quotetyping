@@ -1,0 +1,118 @@
+{
+  "names": {
+    "af": "afrikanisht",
+    "ar": "arabisht",
+    "az": "azerbajxhanisht",
+    "be": "bjellorusisht",
+    "bg": "bullgarisht",
+    "bn": "bengalisht",
+    "ca": "katalonisht",
+    "cs": "çekisht",
+    "da": "danisht",
+    "de": "gjermanisht",
+    "el": "greqisht",
+    "en": "anglisht",
+    "eo": "esperanto",
+    "es": "spanjisht",
+    "et": "estonisht",
+    "fa": "persisht",
+    "fi": "finlandisht",
+    "fil": "filipinisht",
+    "fr": "frëngjisht",
+    "gu": "guxharatisht",
+    "he": "hebraisht",
+    "hi": "indisht",
+    "hr": "kroatisht",
+    "hu": "hungarisht",
+    "hy": "armenisht",
+    "id": "indonezisht",
+    "is": "islandisht",
+    "it": "italisht",
+    "ja": "japonisht",
+    "ka": "gjeorgjisht",
+    "kk": "kazakisht",
+    "ko": "koreanisht",
+    "la": "latinisht",
+    "lt": "lituanisht",
+    "lv": "letonisht",
+    "mk": "maqedonisht",
+    "mn": "mongolisht",
+    "mr": "maratisht",
+    "ms": "malajisht",
+    "nb": "norvegjishte letrare",
+    "nl": "holandisht",
+    "pl": "polonisht",
+    "pt": "portugalisht",
+    "ro": "rumanisht",
+    "ru": "rusisht",
+    "sk": "sllovakisht",
+    "sl": "sllovenisht",
+    "sq": "shqip",
+    "sr": "serbisht",
+    "sv": "suedisht",
+    "sw": "suahilisht",
+    "ta": "tamilisht",
+    "te": "teluguisht",
+    "th": "tajlandisht",
+    "tr": "turqisht",
+    "uk": "ukrainisht",
+    "ur": "urduisht",
+    "uz": "uzbekisht",
+    "vi": "vietnamisht",
+    "zh": "kinezisht",
+    "zh-Hant": "kinezishte tradicionale"
+  },
+  "dates": {
+    "long": {
+      "pattern": "{d} {m} {y}",
+      "months": [
+        "janar",
+        "shkurt",
+        "mars",
+        "prill",
+        "maj",
+        "qershor",
+        "korrik",
+        "gusht",
+        "shtator",
+        "tetor",
+        "nëntor",
+        "dhjetor"
+      ]
+    },
+    "medium": {
+      "pattern": "{d} {m} {y}, {time}",
+      "months": [
+        "jan",
+        "shk",
+        "mar",
+        "pri",
+        "maj",
+        "qer",
+        "korr",
+        "gush",
+        "sht",
+        "tet",
+        "nën",
+        "dhj"
+      ]
+    }
+  },
+  "decimal": ",",
+  "group": " ",
+  "groupFrom": 10000,
+  "units": {
+    "second": {
+      "other": "{n} sek.",
+      "one": "{n} sek."
+    },
+    "minute": {
+      "other": "{n} min.",
+      "one": "{n} min."
+    },
+    "hour": {
+      "other": "{n} orë",
+      "one": "{n} orë"
+    }
+  }
+}

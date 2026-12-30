@@ -1,0 +1,12 @@
+---
+import Page from '../../../layouts/Page.astro';
+import LessonsView from '../../../components/LessonsView.astro';
+import { localePaths } from '../../../i18n/locales';
+
+export const getStaticPaths = localePaths;
+const { locale } = Astro.params;
+---
+
+<Page locale={locale} page="lessons" section="lessons">
+  <LessonsView locale={locale} />
+</Page>

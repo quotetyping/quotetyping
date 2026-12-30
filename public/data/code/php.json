@@ -1,0 +1,30 @@
+{
+ "language": "php",
+ "snippets": [
+  "function greet(string $name): string\n{\n    return \"Hello, {$name}!\";\n}\n\necho greet(\"world\");",
+  "$numbers = [3, 1, 4, 1, 5, 9];\n$evens = array_filter($numbers, fn($n) => $n % 2 === 0);\n$total = array_sum($numbers);\necho count($evens) . \" even, total $total\\n\";",
+  "$prices = [\"apple\" => 1.2, \"bread\" => 2.5, \"milk\" => 0.9];\nforeach ($prices as $name => $price) {\n    printf(\"%s: %.2f\\n\", $name, $price);\n}",
+  "class Account\n{\n    private int $balance = 0;\n\n    public function deposit(int $amount): void\n    {\n        if ($amount <= 0) {\n            throw new InvalidArgumentException(\"Amount must be positive\");\n        }\n        $this->balance += $amount;\n    }\n}",
+  "function isPrime(int $n): bool\n{\n    if ($n < 2) return false;\n    for ($d = 2; $d * $d <= $n; $d++) {\n        if ($n % $d === 0) return false;\n    }\n    return true;\n}",
+  "$name = trim($_POST[\"name\"] ?? \"\");\nif ($name === \"\") {\n    http_response_code(400);\n    exit(\"Name is missing\");\n}\necho \"Welcome, \" . htmlspecialchars($name);",
+  "$pdo = new PDO(\"sqlite:shop.db\");\n$query = $pdo->prepare(\"SELECT * FROM books WHERE author = ?\");\n$query->execute([\"Jane Austen\"]);\nforeach ($query->fetchAll(PDO::FETCH_ASSOC) as $book) {\n    echo $book[\"title\"], PHP_EOL;\n}",
+  "interface Shape\n{\n    public function area(): float;\n}\n\nfinal class Square implements Shape\n{\n    public function __construct(private float $side) {}\n\n    public function area(): float\n    {\n        return $this->side ** 2;\n    }\n}",
+  "try {\n    $data = json_decode($text, true, flags: JSON_THROW_ON_ERROR);\n    echo $data[\"title\"];\n} catch (JsonException $e) {\n    echo \"Broken JSON: \" . $e->getMessage();\n}",
+  "enum Suit: string\n{\n    case Hearts = \"H\";\n    case Spades = \"S\";\n\n    public function color(): string\n    {\n        return match ($this) {\n            Suit::Hearts => \"red\",\n            Suit::Spades => \"black\",\n        };\n    }\n}",
+  "function fibonacci(): Generator\n{\n    [$a, $b] = [0, 1];\n    while (true) {\n        yield $a;\n        [$a, $b] = [$b, $a + $b];\n    }\n}",
+  "$words = explode(\" \", \"the cat sat on the mat\");\n$counts = array_count_values($words);\narsort($counts);\necho array_key_first($counts);",
+  "$file = fopen(\"notes.txt\", \"r\");\nwhile (($line = fgets($file)) !== false) {\n    echo strtoupper($line);\n}\nfclose($file);",
+  "$today = new DateTimeImmutable();\n$newYear = new DateTimeImmutable(\"first day of January next year\");\n$days = $today->diff($newYear)->days;\necho \"$days days until the new year\";",
+  "function average(float ...$values): float\n{\n    if (count($values) === 0) {\n        return 0.0;\n    }\n    return array_sum($values) / count($values);\n}",
+  "abstract class Animal\n{\n    public function __construct(protected string $name) {}\n\n    abstract public function sound(): string;\n\n    public function speak(): string\n    {\n        return \"{$this->name} says {$this->sound()}\";\n    }\n}",
+  "$people = [\n    [\"name\" => \"Ann\", \"age\" => 31],\n    [\"name\" => \"Bob\", \"age\" => 25],\n];\nusort($people, fn($a, $b) => $a[\"age\"] <=> $b[\"age\"]);\necho implode(\", \", array_column($people, \"name\"));",
+  "$grade = match (true) {\n    $score >= 90 => \"A\",\n    $score >= 75 => \"B\",\n    default => \"C\",\n};\necho $grade;",
+  "session_start();\n$_SESSION[\"visits\"] = ($_SESSION[\"visits\"] ?? 0) + 1;\necho \"Visits: \" . $_SESSION[\"visits\"];",
+  "function slug(string $title): string\n{\n    $text = strtolower(trim($title));\n    $text = preg_replace(\"/[^a-z0-9]+/\", \"-\", $text);\n    return trim($text, \"-\");\n}",
+  "trait Timestamps\n{\n    public ?int $updatedAt = null;\n\n    public function touch(): void\n    {\n        $this->updatedAt = time();\n    }\n}",
+  "$hash = password_hash($password, PASSWORD_DEFAULT);\nif (password_verify($password, $hash)) {\n    echo \"Welcome back!\";\n} else {\n    echo \"Wrong password.\";\n}",
+  "function gcd(int $a, int $b): int\n{\n    while ($b !== 0) {\n        [$a, $b] = [$b, $a % $b];\n    }\n    return $a;\n}",
+  "$matrix = [[1, 2, 3], [4, 5, 6]];\n$transposed = array_map(null, ...$matrix);\nforeach ($transposed as $row) {\n    echo implode(\" \", $row), \"\\n\";\n}",
+  "$dice = [];\nfor ($i = 0; $i < 5; $i++) {\n    $dice[] = random_int(1, 6);\n}\nsort($dice);\necho implode(\", \", $dice);"
+ ]
+}

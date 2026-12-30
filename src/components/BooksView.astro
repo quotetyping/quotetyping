@@ -1,0 +1,76 @@
+---
+import { translator } from '../i18n';
+import PracticePicker from './PracticePicker.astro';
+
+interface Props {
+  locale: string;
+}
+const { locale } = Astro.props;
+const t = translator(locale);
+---
+
+<div id="books" data-locale={locale}>
+  <div class="row toolbar picker-row">
+    <PracticePicker locale={locale} />
+  </div>
+  <section id="shelf">
+    <p class="note" id="books-note" hidden>
+      <span></span>
+      <button type="button" class="pill" data-act="english" hidden>
+        {t('books.english')}
+      </button>
+    </p>
+    <div id="book-list"></div>
+  </section>
+
+  <section class="test" id="open-book" hidden>
+    <div class="row toolbar">
+      <button type="button" class="pill" data-act="list">
+        {t('books.all')}
+      </button>
+    </div>
+    <div class="book-open">
+      <div id="book-cover"></div>
+      <div class="book-main">
+        <h2 id="book-title"></h2>
+        <p id="book-by"></p>
+        <div class="row">
+          <div class="bar">
+            <i></i>
+          </div>
+          <span id="book-progress"></span>
+        </div>
+        <form class="row" id="book-form" novalidate>
+          <label for="jump">{t('books.jump')}</label>
+          <input class="field" id="jump" type="number" inputmode="numeric" min="1" step="1" />
+          <span id="jump-total"></span>
+          <button type="submit" class="btn pri">
+            {t('books.type')}
+          </button>
+        </form>
+        <figure class="paper">
+          <blockquote id="book-preview"></blockquote>
+          <figcaption id="preview-at"></figcaption>
+        </figure>
+        <div class="row page-turn">
+          <button type="button" class="pill" data-act="prev">
+            {t('books.prev')}
+          </button>
+          <button type="button" class="pill" data-act="next">
+            {t('books.next')}
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  import { BooksPage } from '../app/books-page';
+  import { start } from '../app/start';
+  import { getStore } from '../app/store';
+
+  void start(document.getElementById('books'), (root, locale) =>
+    new BooksPage(root, getStore(), locale).load(),
+  );
+</script>

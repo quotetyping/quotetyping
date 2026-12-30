@@ -1,0 +1,2066 @@
+[
+ {
+  "id": "ar-windows-102key",
+  "lang": "ar",
+  "name": "Arabic (102)",
+  "platform": "windows"
+ },
+ {
+  "id": "ar-windows-azerty",
+  "lang": "ar",
+  "name": "Arabic (102) AZERTY",
+  "platform": "windows"
+ },
+ {
+  "id": "ar-windows",
+  "lang": "ar",
+  "name": "Arabic (101)",
+  "platform": "windows"
+ },
+ {
+  "id": "as-windows",
+  "lang": "as",
+  "name": "Assamese - INSCRIPT",
+  "platform": "windows"
+ },
+ {
+  "id": "az-cyrl-windows",
+  "lang": "az-Cyrl",
+  "name": "Azeri Cyrillic",
+  "platform": "windows"
+ },
+ {
+  "id": "az-windows-extended",
+  "lang": "az",
+  "name": "Azerbaijani (Standard)",
+  "platform": "windows"
+ },
+ {
+  "id": "az-windows",
+  "lang": "az",
+  "name": "Azeri Latin",
+  "platform": "windows"
+ },
+ {
+  "id": "ba-windows",
+  "lang": "ba",
+  "name": "Bashkir",
+  "platform": "windows"
+ },
+ {
+  "id": "be-windows",
+  "lang": "be",
+  "name": "Belarusian",
+  "platform": "windows"
+ },
+ {
+  "id": "bg-latn-windows",
+  "lang": "bg-Latn",
+  "name": "Bulgarian (Latin)",
+  "platform": "windows"
+ },
+ {
+  "id": "bg-windows-legacy",
+  "lang": "bg",
+  "name": "Bulgarian (Typewriter)",
+  "platform": "windows"
+ },
+ {
+  "id": "bg-windows-qwerty-legacy",
+  "lang": "bg",
+  "name": "Bulgarian (Phonetic Traditional)",
+  "platform": "windows"
+ },
+ {
+  "id": "bg-windows-qwerty",
+  "lang": "bg",
+  "name": "Bulgarian (Phonetic)",
+  "platform": "windows"
+ },
+ {
+  "id": "bg-windows",
+  "lang": "bg",
+  "name": "Bulgarian",
+  "platform": "windows"
+ },
+ {
+  "id": "bm-windows",
+  "lang": "bm",
+  "name": "N’Ko",
+  "platform": "windows"
+ },
+ {
+  "id": "bn-windows-legacy",
+  "lang": "bn",
+  "name": "Bengali - INSCRIPT (Legacy)",
+  "platform": "windows"
+ },
+ {
+  "id": "bn-windows-qwerty",
+  "lang": "bn",
+  "name": "Bengali",
+  "platform": "windows"
+ },
+ {
+  "id": "bn-windows",
+  "lang": "bn",
+  "name": "Bengali - INSCRIPT",
+  "platform": "windows"
+ },
+ {
+  "id": "bo-windows-extended",
+  "lang": "bo",
+  "name": "Tibetan (PRC) - Updated",
+  "platform": "windows"
+ },
+ {
+  "id": "bo-windows",
+  "lang": "bo",
+  "name": "Tibetan (PRC)",
+  "platform": "windows"
+ },
+ {
+  "id": "bs-cyrl-windows",
+  "lang": "bs-Cyrl",
+  "name": "Bosnian (Cyrillic)",
+  "platform": "windows"
+ },
+ {
+  "id": "bug-windows",
+  "lang": "bug",
+  "name": "Buginese",
+  "platform": "windows"
+ },
+ {
+  "id": "chr-windows-phonetic",
+  "lang": "chr",
+  "name": "Cherokee Phonetic",
+  "platform": "windows"
+ },
+ {
+  "id": "chr-windows",
+  "lang": "chr",
+  "name": "Cherokee Nation",
+  "platform": "windows"
+ },
+ {
+  "id": "ckb-windows",
+  "lang": "ckb",
+  "name": "Central Kurdish",
+  "platform": "windows"
+ },
+ {
+  "id": "cs-windows-extended",
+  "lang": "cs",
+  "name": "Czech Programmers",
+  "platform": "windows"
+ },
+ {
+  "id": "cs-windows-qwerty",
+  "lang": "cs",
+  "name": "Czech (QWERTY)",
+  "platform": "windows"
+ },
+ {
+  "id": "cs-windows",
+  "lang": "cs",
+  "name": "Czech",
+  "platform": "windows"
+ },
+ {
+  "id": "da-windows",
+  "lang": "da",
+  "name": "Danish",
+  "platform": "windows"
+ },
+ {
+  "id": "de-be-windows-var",
+  "lang": "de-BE",
+  "name": "Belgian (Period)",
+  "platform": "windows"
+ },
+ {
+  "id": "de-be-windows",
+  "lang": "de-BE",
+  "name": "Belgian (Comma)",
+  "platform": "windows"
+ },
+ {
+  "id": "de-ch-windows",
+  "lang": "de-CH",
+  "name": "Swiss German",
+  "platform": "windows"
+ },
+ {
+  "id": "de-windows-extended",
+  "lang": "de",
+  "name": "German (IBM)",
+  "platform": "windows"
+ },
+ {
+  "id": "de-windows",
+  "lang": "de",
+  "name": "German",
+  "platform": "windows"
+ },
+ {
+  "id": "dsb-windows-extended",
+  "lang": "dsb",
+  "name": "Sorbian Extended",
+  "platform": "windows"
+ },
+ {
+  "id": "dsb-windows-legacy",
+  "lang": "dsb",
+  "name": "Sorbian Standard (Legacy)",
+  "platform": "windows"
+ },
+ {
+  "id": "dsb-windows",
+  "lang": "dsb",
+  "name": "Sorbian Standard",
+  "platform": "windows"
+ },
+ {
+  "id": "dv-windows-legacy",
+  "lang": "dv",
+  "name": "Divehi Typewriter",
+  "platform": "windows"
+ },
+ {
+  "id": "dv-windows",
+  "lang": "dv",
+  "name": "Divehi Phonetic",
+  "platform": "windows"
+ },
+ {
+  "id": "dyu-windows",
+  "lang": "dyu",
+  "name": "N’Ko",
+  "platform": "windows"
+ },
+ {
+  "id": "dz-windows",
+  "lang": "dz",
+  "name": "Dzongkha",
+  "platform": "windows"
+ },
+ {
+  "id": "el-latn-windows-el220",
+  "lang": "el-Latn",
+  "name": "Greek (220) Latin",
+  "platform": "windows"
+ },
+ {
+  "id": "el-latn-windows-el319",
+  "lang": "el-Latn",
+  "name": "Greek (319) Latin",
+  "platform": "windows"
+ },
+ {
+  "id": "el-latn-windows",
+  "lang": "el-Latn",
+  "name": "Greek Latin",
+  "platform": "windows"
+ },
+ {
+  "id": "el-polyton-windows",
+  "lang": "el-POLYTON",
+  "name": "Greek Polytonic",
+  "platform": "windows"
+ },
+ {
+  "id": "el-windows-el220",
+  "lang": "el",
+  "name": "Greek (220)",
+  "platform": "windows"
+ },
+ {
+  "id": "el-windows-el319",
+  "lang": "el",
+  "name": "Greek (319)",
+  "platform": "windows"
+ },
+ {
+  "id": "el-windows",
+  "lang": "el",
+  "name": "Greek",
+  "platform": "windows"
+ },
+ {
+  "id": "en-gb-windows-extended",
+  "lang": "en-GB",
+  "name": "United Kingdom Extended",
+  "platform": "windows"
+ },
+ {
+  "id": "en-gb-windows",
+  "lang": "en-GB",
+  "name": "United Kingdom",
+  "platform": "windows"
+ },
+ {
+  "id": "en-in-windows",
+  "lang": "en-IN",
+  "name": "English (India)",
+  "platform": "windows"
+ },
+ {
+  "id": "en-windows-dvorak",
+  "lang": "en",
+  "name": "United States-Dvorak",
+  "platform": "windows"
+ },
+ {
+  "id": "en-windows-dvorakl",
+  "lang": "en",
+  "name": "United States-Dvorak for left hand",
+  "platform": "windows"
+ },
+ {
+  "id": "en-windows-dvorakr",
+  "lang": "en",
+  "name": "United States-Dvorak for right hand",
+  "platform": "windows"
+ },
+ {
+  "id": "en-windows-extended",
+  "lang": "en",
+  "name": "United States-International",
+  "platform": "windows"
+ },
+ {
+  "id": "en-windows-var",
+  "lang": "en",
+  "name": "US English Table for IBM Arabic 238_L",
+  "platform": "windows"
+ },
+ {
+  "id": "en-windows",
+  "lang": "en",
+  "name": "US",
+  "platform": "windows"
+ },
+ {
+  "id": "es-419-windows",
+  "lang": "es-419",
+  "name": "Latin American",
+  "platform": "windows"
+ },
+ {
+  "id": "es-windows-extended",
+  "lang": "es",
+  "name": "Spanish Variation",
+  "platform": "windows"
+ },
+ {
+  "id": "es-windows",
+  "lang": "es",
+  "name": "Spanish",
+  "platform": "windows"
+ },
+ {
+  "id": "et-windows",
+  "lang": "et",
+  "name": "Estonian",
+  "platform": "windows"
+ },
+ {
+  "id": "fa-windows-extended",
+  "lang": "fa",
+  "name": "Persian (Standard)",
+  "platform": "windows"
+ },
+ {
+  "id": "fa-windows",
+  "lang": "fa",
+  "name": "Persian",
+  "platform": "windows"
+ },
+ {
+  "id": "fi-windows-extended",
+  "lang": "fi",
+  "name": "Finnish with Sami",
+  "platform": "windows"
+ },
+ {
+  "id": "fi-windows",
+  "lang": "fi",
+  "name": "Finnish",
+  "platform": "windows"
+ },
+ {
+  "id": "fo-windows",
+  "lang": "fo",
+  "name": "Faeroese",
+  "platform": "windows"
+ },
+ {
+  "id": "fr-be-windows-var",
+  "lang": "fr-BE",
+  "name": "Belgian (Period)",
+  "platform": "windows"
+ },
+ {
+  "id": "fr-be-windows",
+  "lang": "fr-BE",
+  "name": "Belgian French",
+  "platform": "windows"
+ },
+ {
+  "id": "fr-ca-windows-legacy",
+  "lang": "fr-CA",
+  "name": "Canadian French (Legacy)",
+  "platform": "windows"
+ },
+ {
+  "id": "fr-ca-windows-var",
+  "lang": "fr-CA",
+  "name": "Canadian French",
+  "platform": "windows"
+ },
+ {
+  "id": "fr-ca-windows",
+  "lang": "fr-CA",
+  "name": "Canadian Multilingual Standard",
+  "platform": "windows"
+ },
+ {
+  "id": "fr-ch-windows",
+  "lang": "fr-CH",
+  "name": "Swiss French",
+  "platform": "windows"
+ },
+ {
+  "id": "fr-windows",
+  "lang": "fr",
+  "name": "French",
+  "platform": "windows"
+ },
+ {
+  "id": "ga-ogam-windows",
+  "lang": "ga-Ogam",
+  "name": "Ogham",
+  "platform": "windows"
+ },
+ {
+  "id": "ga-windows",
+  "lang": "ga",
+  "name": "Irish",
+  "platform": "windows"
+ },
+ {
+  "id": "gd-windows",
+  "lang": "gd",
+  "name": "Scottish Gaelic",
+  "platform": "windows"
+ },
+ {
+  "id": "gn-windows",
+  "lang": "gn",
+  "name": "Guarani",
+  "platform": "windows"
+ },
+ {
+  "id": "got-windows",
+  "lang": "got",
+  "name": "Gothic",
+  "platform": "windows"
+ },
+ {
+  "id": "gu-windows",
+  "lang": "gu",
+  "name": "Gujarati",
+  "platform": "windows"
+ },
+ {
+  "id": "ha-windows",
+  "lang": "ha",
+  "name": "Hausa",
+  "platform": "windows"
+ },
+ {
+  "id": "haw-windows",
+  "lang": "haw",
+  "name": "Hawaiian",
+  "platform": "windows"
+ },
+ {
+  "id": "he-windows-extended",
+  "lang": "he",
+  "name": "Hebrew (Standard)",
+  "platform": "windows"
+ },
+ {
+  "id": "he-windows",
+  "lang": "he",
+  "name": "Hebrew",
+  "platform": "windows"
+ },
+ {
+  "id": "hi-windows-legacy",
+  "lang": "hi",
+  "name": "Hindi Traditional",
+  "platform": "windows"
+ },
+ {
+  "id": "hi-windows",
+  "lang": "hi",
+  "name": "Devanagari - INSCRIPT",
+  "platform": "windows"
+ },
+ {
+  "id": "hu-windows-101key",
+  "lang": "hu",
+  "name": "Hungarian 101-key",
+  "platform": "windows"
+ },
+ {
+  "id": "hu-windows",
+  "lang": "hu",
+  "name": "Hungarian",
+  "platform": "windows"
+ },
+ {
+  "id": "hy-arevmda-windows",
+  "lang": "hy-AREVMDA",
+  "name": "Armenian Western (Legacy)",
+  "platform": "windows"
+ },
+ {
+  "id": "hy-windows-legacy",
+  "lang": "hy",
+  "name": "Armenian Eastern (Legacy)",
+  "platform": "windows"
+ },
+ {
+  "id": "hy-windows-phonetic",
+  "lang": "hy",
+  "name": "Armenian Phonetic",
+  "platform": "windows"
+ },
+ {
+  "id": "hy-windows",
+  "lang": "hy",
+  "name": "Armenian Typewriter",
+  "platform": "windows"
+ },
+ {
+  "id": "ig-windows",
+  "lang": "ig",
+  "name": "Igbo",
+  "platform": "windows"
+ },
+ {
+  "id": "is-windows",
+  "lang": "is",
+  "name": "Icelandic",
+  "platform": "windows"
+ },
+ {
+  "id": "it-windows-var",
+  "lang": "it",
+  "name": "Italian (142)",
+  "platform": "windows"
+ },
+ {
+  "id": "it-windows",
+  "lang": "it",
+  "name": "Italian",
+  "platform": "windows"
+ },
+ {
+  "id": "iu-windows-var",
+  "lang": "iu",
+  "name": "Inuktitut - Latin",
+  "platform": "windows"
+ },
+ {
+  "id": "iu-windows",
+  "lang": "iu",
+  "name": "Inuktitut - Naqittaut",
+  "platform": "windows"
+ },
+ {
+  "id": "ja-windows",
+  "lang": "ja",
+  "name": "Japanese",
+  "platform": "windows"
+ },
+ {
+  "id": "jv-windows",
+  "lang": "jv",
+  "name": "Javanese",
+  "platform": "windows"
+ },
+ {
+  "id": "ka-windows-legacy-var",
+  "lang": "ka",
+  "name": "Georgian (Old Alphabets)",
+  "platform": "windows"
+ },
+ {
+  "id": "ka-windows-legacy",
+  "lang": "ka",
+  "name": "Georgian (Legacy)",
+  "platform": "windows"
+ },
+ {
+  "id": "ka-windows-qwerty",
+  "lang": "ka",
+  "name": "Georgian (QWERTY)",
+  "platform": "windows"
+ },
+ {
+  "id": "ka-windows-var",
+  "lang": "ka",
+  "name": "Georgian (Ergonomic)",
+  "platform": "windows"
+ },
+ {
+  "id": "ka-windows",
+  "lang": "ka",
+  "name": "Georgian (MES)",
+  "platform": "windows"
+ },
+ {
+  "id": "khb-tale-windows",
+  "lang": "khb-Tale",
+  "name": "Tai Le",
+  "platform": "windows"
+ },
+ {
+  "id": "khb-windows",
+  "lang": "khb",
+  "name": "New Tai Lue",
+  "platform": "windows"
+ },
+ {
+  "id": "kk-windows",
+  "lang": "kk",
+  "name": "Kazakh",
+  "platform": "windows"
+ },
+ {
+  "id": "kl-windows",
+  "lang": "kl",
+  "name": "Greenlandic",
+  "platform": "windows"
+ },
+ {
+  "id": "km-windows-extended",
+  "lang": "km",
+  "name": "Khmer (NIDA)",
+  "platform": "windows"
+ },
+ {
+  "id": "km-windows",
+  "lang": "km",
+  "name": "Khmer",
+  "platform": "windows"
+ },
+ {
+  "id": "kn-windows",
+  "lang": "kn",
+  "name": "Kannada",
+  "platform": "windows"
+ },
+ {
+  "id": "ko-windows",
+  "lang": "ko",
+  "name": "Korean",
+  "platform": "windows"
+ },
+ {
+  "id": "ky-windows",
+  "lang": "ky",
+  "name": "Kyrgyz Cyrillic",
+  "platform": "windows"
+ },
+ {
+  "id": "la-ital-windows",
+  "lang": "la-Ital",
+  "name": "Old Italic",
+  "platform": "windows"
+ },
+ {
+  "id": "lb-windows",
+  "lang": "lb",
+  "name": "Luxembourgish",
+  "platform": "windows"
+ },
+ {
+  "id": "lis-windows-extended",
+  "lang": "lis",
+  "name": "Lisu (Standard)",
+  "platform": "windows"
+ },
+ {
+  "id": "lis-windows",
+  "lang": "lis",
+  "name": "Lisu (Basic)",
+  "platform": "windows"
+ },
+ {
+  "id": "lo-windows",
+  "lang": "lo",
+  "name": "Lao",
+  "platform": "windows"
+ },
+ {
+  "id": "lt-windows-lt1205",
+  "lang": "lt",
+  "name": "Lithuanian IBM",
+  "platform": "windows"
+ },
+ {
+  "id": "lt-windows-lt1582",
+  "lang": "lt",
+  "name": "Lithuanian Standard",
+  "platform": "windows"
+ },
+ {
+  "id": "lt-windows",
+  "lang": "lt",
+  "name": "Lithuanian",
+  "platform": "windows"
+ },
+ {
+  "id": "lv-windows-extended",
+  "lang": "lv",
+  "name": "Latvian (Standard)",
+  "platform": "windows"
+ },
+ {
+  "id": "lv-windows-qwerty",
+  "lang": "lv",
+  "name": "Latvian (QWERTY)",
+  "platform": "windows"
+ },
+ {
+  "id": "lv-windows",
+  "lang": "lv",
+  "name": "Latvian",
+  "platform": "windows"
+ },
+ {
+  "id": "man-windows",
+  "lang": "man",
+  "name": "N’Ko",
+  "platform": "windows"
+ },
+ {
+  "id": "mi-windows",
+  "lang": "mi",
+  "name": "Maori",
+  "platform": "windows"
+ },
+ {
+  "id": "mk-windows-legacy",
+  "lang": "mk",
+  "name": "Macedonian (FYROM)",
+  "platform": "windows"
+ },
+ {
+  "id": "mk-windows",
+  "lang": "mk",
+  "name": "Macedonian (FYROM) - Standard",
+  "platform": "windows"
+ },
+ {
+  "id": "ml-windows",
+  "lang": "ml",
+  "name": "Malayalam",
+  "platform": "windows"
+ },
+ {
+  "id": "mn-mong-windows-extended",
+  "lang": "mn-Mong",
+  "name": "Traditional Mongolian (Standard)",
+  "platform": "windows"
+ },
+ {
+  "id": "mn-mong-windows",
+  "lang": "mn-Mong",
+  "name": "Mongolian (Mongolian Script)",
+  "platform": "windows"
+ },
+ {
+  "id": "mn-phag-windows",
+  "lang": "mn-Phag",
+  "name": "Phags-pa",
+  "platform": "windows"
+ },
+ {
+  "id": "mn-windows",
+  "lang": "mn",
+  "name": "Mongolian Cyrillic",
+  "platform": "windows"
+ },
+ {
+  "id": "mr-windows",
+  "lang": "mr",
+  "name": "Marathi",
+  "platform": "windows"
+ },
+ {
+  "id": "mt-windows-101key",
+  "lang": "mt",
+  "name": "Maltese 47-Key",
+  "platform": "windows"
+ },
+ {
+  "id": "mt-windows",
+  "lang": "mt",
+  "name": "Maltese 48-Key",
+  "platform": "windows"
+ },
+ {
+  "id": "my-windows",
+  "lang": "my",
+  "name": "Myanmar",
+  "platform": "windows"
+ },
+ {
+  "id": "nb-windows-extended",
+  "lang": "nb",
+  "name": "Norwegian with Sami",
+  "platform": "windows"
+ },
+ {
+  "id": "nb-windows",
+  "lang": "nb",
+  "name": "Norwegian",
+  "platform": "windows"
+ },
+ {
+  "id": "ne-windows",
+  "lang": "ne",
+  "name": "Nepali",
+  "platform": "windows"
+ },
+ {
+  "id": "nl-be-windows-var",
+  "lang": "nl-BE",
+  "name": "Belgian (Period)",
+  "platform": "windows"
+ },
+ {
+  "id": "nl-be-windows",
+  "lang": "nl-BE",
+  "name": "Belgian (Comma)",
+  "platform": "windows"
+ },
+ {
+  "id": "nl-windows",
+  "lang": "nl",
+  "name": "Dutch",
+  "platform": "windows"
+ },
+ {
+  "id": "non-windows",
+  "lang": "non",
+  "name": "Futhark",
+  "platform": "windows"
+ },
+ {
+  "id": "nso-windows",
+  "lang": "nso",
+  "name": "Sesotho sa Leboa",
+  "platform": "windows"
+ },
+ {
+  "id": "or-windows",
+  "lang": "or",
+  "name": "Odia",
+  "platform": "windows"
+ },
+ {
+  "id": "pa-windows",
+  "lang": "pa",
+  "name": "Punjabi",
+  "platform": "windows"
+ },
+ {
+  "id": "pl-windows-extended",
+  "lang": "pl",
+  "name": "Polish (Programmers)",
+  "platform": "windows"
+ },
+ {
+  "id": "pl-windows",
+  "lang": "pl",
+  "name": "Polish (214)",
+  "platform": "windows"
+ },
+ {
+  "id": "ps-windows",
+  "lang": "ps",
+  "name": "Pashto (Afghanistan)",
+  "platform": "windows"
+ },
+ {
+  "id": "pt-pt-windows",
+  "lang": "pt-PT",
+  "name": "Portuguese",
+  "platform": "windows"
+ },
+ {
+  "id": "pt-windows-var",
+  "lang": "pt",
+  "name": "Portuguese (Brazil ABNT2)",
+  "platform": "windows"
+ },
+ {
+  "id": "pt-windows",
+  "lang": "pt",
+  "name": "Portuguese (Brazil ABNT)",
+  "platform": "windows"
+ },
+ {
+  "id": "ro-windows-extended",
+  "lang": "ro",
+  "name": "Romanian (Programmers)",
+  "platform": "windows"
+ },
+ {
+  "id": "ro-windows-legacy",
+  "lang": "ro",
+  "name": "Romanian (Legacy)",
+  "platform": "windows"
+ },
+ {
+  "id": "ro-windows",
+  "lang": "ro",
+  "name": "Romanian (Standard)",
+  "platform": "windows"
+ },
+ {
+  "id": "ru-windows-legacy",
+  "lang": "ru",
+  "name": "Russian (Typewriter)",
+  "platform": "windows"
+ },
+ {
+  "id": "ru-windows-phonetic",
+  "lang": "ru",
+  "name": "Russian - Mnemonic",
+  "platform": "windows"
+ },
+ {
+  "id": "ru-windows",
+  "lang": "ru",
+  "name": "Russian",
+  "platform": "windows"
+ },
+ {
+  "id": "sah-windows",
+  "lang": "sah",
+  "name": "Sakha",
+  "platform": "windows"
+ },
+ {
+  "id": "sat-windows",
+  "lang": "sat",
+  "name": "Ol Chiki",
+  "platform": "windows"
+ },
+ {
+  "id": "se-fi-windows",
+  "lang": "se-FI",
+  "name": "Sami Extended Finland-Sweden",
+  "platform": "windows"
+ },
+ {
+  "id": "se-se-windows",
+  "lang": "se-SE",
+  "name": "Sami Extended Finland-Sweden",
+  "platform": "windows"
+ },
+ {
+  "id": "se-windows",
+  "lang": "se",
+  "name": "Sami Extended Norway",
+  "platform": "windows"
+ },
+ {
+  "id": "si-windows-legacy",
+  "lang": "si",
+  "name": "Sinhala",
+  "platform": "windows"
+ },
+ {
+  "id": "si-windows",
+  "lang": "si",
+  "name": "Sinhala - Wij 9",
+  "platform": "windows"
+ },
+ {
+  "id": "sk-windows-qwerty",
+  "lang": "sk",
+  "name": "Slovak (QWERTY)",
+  "platform": "windows"
+ },
+ {
+  "id": "sk-windows",
+  "lang": "sk",
+  "name": "Slovak",
+  "platform": "windows"
+ },
+ {
+  "id": "sl-windows",
+  "lang": "sl",
+  "name": "Slovenian",
+  "platform": "windows"
+ },
+ {
+  "id": "so-osma-windows",
+  "lang": "so-Osma",
+  "name": "Osmanya",
+  "platform": "windows"
+ },
+ {
+  "id": "sq-windows",
+  "lang": "sq",
+  "name": "Albanian",
+  "platform": "windows"
+ },
+ {
+  "id": "sr-latn-windows",
+  "lang": "sr-Latn",
+  "name": "Serbian (Latin)",
+  "platform": "windows"
+ },
+ {
+  "id": "sr-windows",
+  "lang": "sr",
+  "name": "Serbian (Cyrillic)",
+  "platform": "windows"
+ },
+ {
+  "id": "srb-windows",
+  "lang": "srb",
+  "name": "Sora",
+  "platform": "windows"
+ },
+ {
+  "id": "sv-windows-extended",
+  "lang": "sv",
+  "name": "Swedish with Sami",
+  "platform": "windows"
+ },
+ {
+  "id": "sv-windows",
+  "lang": "sv",
+  "name": "Swedish",
+  "platform": "windows"
+ },
+ {
+  "id": "syr-windows-qwerty",
+  "lang": "syr",
+  "name": "Syriac Phonetic",
+  "platform": "windows"
+ },
+ {
+  "id": "syr-windows",
+  "lang": "syr",
+  "name": "Syriac",
+  "platform": "windows"
+ },
+ {
+  "id": "ta-windows",
+  "lang": "ta",
+  "name": "Tamil",
+  "platform": "windows"
+ },
+ {
+  "id": "te-windows",
+  "lang": "te",
+  "name": "Telugu",
+  "platform": "windows"
+ },
+ {
+  "id": "tg-windows",
+  "lang": "tg",
+  "name": "Tajik",
+  "platform": "windows"
+ },
+ {
+  "id": "th-windows-patta-var",
+  "lang": "th",
+  "name": "Thai Pattachote (non-ShiftLock)",
+  "platform": "windows"
+ },
+ {
+  "id": "th-windows-patta",
+  "lang": "th",
+  "name": "Thai Pattachote",
+  "platform": "windows"
+ },
+ {
+  "id": "th-windows-var",
+  "lang": "th",
+  "name": "Thai Kedmanee (non-ShiftLock)",
+  "platform": "windows"
+ },
+ {
+  "id": "th-windows",
+  "lang": "th",
+  "name": "Thai Kedmanee",
+  "platform": "windows"
+ },
+ {
+  "id": "tk-windows",
+  "lang": "tk",
+  "name": "Turkmen",
+  "platform": "windows"
+ },
+ {
+  "id": "tmh-windows-extended",
+  "lang": "tmh",
+  "name": "Tifinagh (Extended)",
+  "platform": "windows"
+ },
+ {
+  "id": "tmh-windows",
+  "lang": "tmh",
+  "name": "Tifinagh (Basic)",
+  "platform": "windows"
+ },
+ {
+  "id": "tn-windows",
+  "lang": "tn",
+  "name": "Setswana",
+  "platform": "windows"
+ },
+ {
+  "id": "tr-windows-legacy",
+  "lang": "tr",
+  "name": "Turkish F",
+  "platform": "windows"
+ },
+ {
+  "id": "tr-windows",
+  "lang": "tr",
+  "name": "Turkish Q",
+  "platform": "windows"
+ },
+ {
+  "id": "tt-windows-legacy",
+  "lang": "tt",
+  "name": "Tatar (Legacy)",
+  "platform": "windows"
+ },
+ {
+  "id": "tt-windows",
+  "lang": "tt",
+  "name": "Tatar",
+  "platform": "windows"
+ },
+ {
+  "id": "tzm-windows",
+  "lang": "tzm",
+  "name": "Central Atlas Tamazight",
+  "platform": "windows"
+ },
+ {
+  "id": "ug-windows-legacy",
+  "lang": "ug",
+  "name": "Uyghur (Legacy)",
+  "platform": "windows"
+ },
+ {
+  "id": "ug-windows",
+  "lang": "ug",
+  "name": "Uyghur",
+  "platform": "windows"
+ },
+ {
+  "id": "uk-windows-extended",
+  "lang": "uk",
+  "name": "Ukrainian (Enhanced)",
+  "platform": "windows"
+ },
+ {
+  "id": "uk-windows",
+  "lang": "uk",
+  "name": "Ukrainian",
+  "platform": "windows"
+ },
+ {
+  "id": "ur-windows",
+  "lang": "ur",
+  "name": "Urdu",
+  "platform": "windows"
+ },
+ {
+  "id": "uz-windows",
+  "lang": "uz",
+  "name": "Uzbek Cyrillic",
+  "platform": "windows"
+ },
+ {
+  "id": "vi-windows",
+  "lang": "vi",
+  "name": "Vietnamese",
+  "platform": "windows"
+ },
+ {
+  "id": "wo-windows",
+  "lang": "wo",
+  "name": "Wolof",
+  "platform": "windows"
+ },
+ {
+  "id": "yo-windows",
+  "lang": "yo",
+  "name": "Yoruba",
+  "platform": "windows"
+ },
+ {
+  "id": "zh-hk-windows",
+  "lang": "zh-HK",
+  "name": "Chinese (Traditional, Hong Kong S.A.R.) - US",
+  "platform": "windows"
+ },
+ {
+  "id": "zh-hant-windows",
+  "lang": "zh-Hant",
+  "name": "Chinese (Traditional) - US",
+  "platform": "windows"
+ },
+ {
+  "id": "zh-mo-windows",
+  "lang": "zh-MO",
+  "name": "Chinese (Traditional, Macao S.A.R.) - US",
+  "platform": "windows"
+ },
+ {
+  "id": "zh-sg-windows",
+  "lang": "zh-SG",
+  "name": "Chinese (Simplified, Singapore) - US",
+  "platform": "windows"
+ },
+ {
+  "id": "zh-windows",
+  "lang": "zh",
+  "name": "Chinese (Simplified) - US",
+  "platform": "windows"
+ },
+ {
+  "id": "ar-macos-azerty",
+  "lang": "ar",
+  "name": "Arabic-AZERTY",
+  "platform": "macos"
+ },
+ {
+  "id": "ar-macos-qwerty-var",
+  "lang": "ar",
+  "name": "Arabic PC",
+  "platform": "macos"
+ },
+ {
+  "id": "ar-macos-qwerty",
+  "lang": "ar",
+  "name": "Arabic-QWERTY",
+  "platform": "macos"
+ },
+ {
+  "id": "ar-macos-var",
+  "lang": "ar",
+  "name": "Arabic-North_Africa",
+  "platform": "macos"
+ },
+ {
+  "id": "ar-macos",
+  "lang": "ar",
+  "name": "Arabic",
+  "platform": "macos"
+ },
+ {
+  "id": "az-macos",
+  "lang": "az",
+  "name": "Azeri",
+  "platform": "macos"
+ },
+ {
+  "id": "be-macos",
+  "lang": "be",
+  "name": "Byelorussian",
+  "platform": "macos"
+ },
+ {
+  "id": "bg-macos-qwerty",
+  "lang": "bg",
+  "name": "Bulgarian - Phonetic",
+  "platform": "macos"
+ },
+ {
+  "id": "bg-macos",
+  "lang": "bg",
+  "name": "Bulgarian",
+  "platform": "macos"
+ },
+ {
+  "id": "bn-macos-qwerty",
+  "lang": "bn",
+  "name": "Bangla-QWERTY",
+  "platform": "macos"
+ },
+ {
+  "id": "bn-macos",
+  "lang": "bn",
+  "name": "Bangla",
+  "platform": "macos"
+ },
+ {
+  "id": "bo-macos-qwerty",
+  "lang": "bo",
+  "name": "Tibetan-QWERTY",
+  "platform": "macos"
+ },
+ {
+  "id": "bo-macos",
+  "lang": "bo",
+  "name": "TibetanOtaniUS",
+  "platform": "macos"
+ },
+ {
+  "id": "chr-macos-qwerty",
+  "lang": "chr",
+  "name": "Cherokee-QWERTY",
+  "platform": "macos"
+ },
+ {
+  "id": "chr-macos",
+  "lang": "chr",
+  "name": "Cherokee-Nation",
+  "platform": "macos"
+ },
+ {
+  "id": "ckb-macos",
+  "lang": "ckb",
+  "name": "Kurdish-Sorani",
+  "platform": "macos"
+ },
+ {
+  "id": "cs-macos-qwerty",
+  "lang": "cs",
+  "name": "Czech-QWERTY",
+  "platform": "macos"
+ },
+ {
+  "id": "cs-macos",
+  "lang": "cs",
+  "name": "Czech",
+  "platform": "macos"
+ },
+ {
+  "id": "cy-macos",
+  "lang": "cy",
+  "name": "Welsh",
+  "platform": "macos"
+ },
+ {
+  "id": "da-macos",
+  "lang": "da",
+  "name": "Danish",
+  "platform": "macos"
+ },
+ {
+  "id": "de-at-macos",
+  "lang": "de-AT",
+  "name": "Austrian",
+  "platform": "macos"
+ },
+ {
+  "id": "de-be-macos",
+  "lang": "de-BE",
+  "name": "Belgian",
+  "platform": "macos"
+ },
+ {
+  "id": "de-ch-macos",
+  "lang": "de-CH",
+  "name": "Swiss German",
+  "platform": "macos"
+ },
+ {
+  "id": "de-macos",
+  "lang": "de",
+  "name": "German",
+  "platform": "macos"
+ },
+ {
+  "id": "el-polyton-macos",
+  "lang": "el-POLYTON",
+  "name": "Greek Polytonic",
+  "platform": "macos"
+ },
+ {
+  "id": "el-macos",
+  "lang": "el",
+  "name": "Greek",
+  "platform": "macos"
+ },
+ {
+  "id": "en-au-macos",
+  "lang": "en-AU",
+  "name": "Australian",
+  "platform": "macos"
+ },
+ {
+  "id": "en-ca-macos",
+  "lang": "en-CA",
+  "name": "Canadian",
+  "platform": "macos"
+ },
+ {
+  "id": "en-gb-macos-var",
+  "lang": "en-GB",
+  "name": "British-PC",
+  "platform": "macos"
+ },
+ {
+  "id": "en-gb-macos",
+  "lang": "en-GB",
+  "name": "British",
+  "platform": "macos"
+ },
+ {
+  "id": "en-macos-colemak",
+  "lang": "en",
+  "name": "Colemak",
+  "platform": "macos"
+ },
+ {
+  "id": "en-macos-dvorak-qwerty",
+  "lang": "en",
+  "name": "DVORAK - QWERTY CMD",
+  "platform": "macos"
+ },
+ {
+  "id": "en-macos-dvorak",
+  "lang": "en",
+  "name": "Dvorak",
+  "platform": "macos"
+ },
+ {
+  "id": "en-macos-dvorakl",
+  "lang": "en",
+  "name": "Dvorak - Left",
+  "platform": "macos"
+ },
+ {
+  "id": "en-macos-dvorakr",
+  "lang": "en",
+  "name": "Dvorak - Right",
+  "platform": "macos"
+ },
+ {
+  "id": "en-macos-extended-var",
+  "lang": "en",
+  "name": "USInternational-PC",
+  "platform": "macos"
+ },
+ {
+  "id": "en-macos-extended",
+  "lang": "en",
+  "name": "US Extended",
+  "platform": "macos"
+ },
+ {
+  "id": "en-macos",
+  "lang": "en",
+  "name": "U.S.",
+  "platform": "macos"
+ },
+ {
+  "id": "es-macos-extended",
+  "lang": "es",
+  "name": "Spanish - ISO",
+  "platform": "macos"
+ },
+ {
+  "id": "es-macos",
+  "lang": "es",
+  "name": "Spanish",
+  "platform": "macos"
+ },
+ {
+  "id": "et-macos",
+  "lang": "et",
+  "name": "Estonian",
+  "platform": "macos"
+ },
+ {
+  "id": "fa-af-macos",
+  "lang": "fa-AF",
+  "name": "Afghan Dari",
+  "platform": "macos"
+ },
+ {
+  "id": "fa-macos-isiri",
+  "lang": "fa",
+  "name": "Persian-ISIRI 2901",
+  "platform": "macos"
+ },
+ {
+  "id": "fa-macos-qwerty",
+  "lang": "fa",
+  "name": "Persian-QWERTY",
+  "platform": "macos"
+ },
+ {
+  "id": "fa-macos",
+  "lang": "fa",
+  "name": "Persian",
+  "platform": "macos"
+ },
+ {
+  "id": "fi-macos-extended-var",
+  "lang": "fi",
+  "name": "FinnishSami-PC",
+  "platform": "macos"
+ },
+ {
+  "id": "fi-macos-extended",
+  "lang": "fi",
+  "name": "Finnish Extended",
+  "platform": "macos"
+ },
+ {
+  "id": "fi-macos",
+  "lang": "fi",
+  "name": "Finnish",
+  "platform": "macos"
+ },
+ {
+  "id": "fo-macos",
+  "lang": "fo",
+  "name": "Faroese",
+  "platform": "macos"
+ },
+ {
+  "id": "fr-be-macos",
+  "lang": "fr-BE",
+  "name": "Belgian",
+  "platform": "macos"
+ },
+ {
+  "id": "fr-ca-macos",
+  "lang": "fr-CA",
+  "name": "Canadian - CSA",
+  "platform": "macos"
+ },
+ {
+  "id": "fr-ch-macos",
+  "lang": "fr-CH",
+  "name": "Swiss French",
+  "platform": "macos"
+ },
+ {
+  "id": "fr-macos-qwerty",
+  "lang": "fr",
+  "name": "French-PC",
+  "platform": "macos"
+ },
+ {
+  "id": "fr-macos-var",
+  "lang": "fr",
+  "name": "French - numerical",
+  "platform": "macos"
+ },
+ {
+  "id": "fr-macos",
+  "lang": "fr",
+  "name": "French",
+  "platform": "macos"
+ },
+ {
+  "id": "ga-macos-extended",
+  "lang": "ga",
+  "name": "Irish Extended",
+  "platform": "macos"
+ },
+ {
+  "id": "ga-macos",
+  "lang": "ga",
+  "name": "Irish",
+  "platform": "macos"
+ },
+ {
+  "id": "gu-macos-qwerty",
+  "lang": "gu",
+  "name": "Gujarati-QWERTY",
+  "platform": "macos"
+ },
+ {
+  "id": "gu-macos",
+  "lang": "gu",
+  "name": "Gujarati",
+  "platform": "macos"
+ },
+ {
+  "id": "haw-macos",
+  "lang": "haw",
+  "name": "Hawaiian",
+  "platform": "macos"
+ },
+ {
+  "id": "he-macos-qwerty",
+  "lang": "he",
+  "name": "Hebrew-QWERTY",
+  "platform": "macos"
+ },
+ {
+  "id": "he-macos-var",
+  "lang": "he",
+  "name": "Hebrew-PC",
+  "platform": "macos"
+ },
+ {
+  "id": "he-macos",
+  "lang": "he",
+  "name": "Hebrew",
+  "platform": "macos"
+ },
+ {
+  "id": "hi-macos-qwerty",
+  "lang": "hi",
+  "name": "Devanagari-QWERTY",
+  "platform": "macos"
+ },
+ {
+  "id": "hi-macos",
+  "lang": "hi",
+  "name": "Devanagari",
+  "platform": "macos"
+ },
+ {
+  "id": "hr-macos-var",
+  "lang": "hr",
+  "name": "Croatian-PC",
+  "platform": "macos"
+ },
+ {
+  "id": "hr-macos",
+  "lang": "hr",
+  "name": "Croatian",
+  "platform": "macos"
+ },
+ {
+  "id": "hu-macos-qwerty",
+  "lang": "hu",
+  "name": "Hungarian-QWERTY",
+  "platform": "macos"
+ },
+ {
+  "id": "hu-macos",
+  "lang": "hu",
+  "name": "Hungarian",
+  "platform": "macos"
+ },
+ {
+  "id": "hy-arevmda-macos",
+  "lang": "hy-AREVMDA",
+  "name": "Armenian-Western QWERTY",
+  "platform": "macos"
+ },
+ {
+  "id": "hy-macos",
+  "lang": "hy",
+  "name": "Armenian-HM QWERTY",
+  "platform": "macos"
+ },
+ {
+  "id": "is-macos",
+  "lang": "is",
+  "name": "Icelandic",
+  "platform": "macos"
+ },
+ {
+  "id": "it-macos-extended",
+  "lang": "it",
+  "name": "Italian - Pro",
+  "platform": "macos"
+ },
+ {
+  "id": "it-macos",
+  "lang": "it",
+  "name": "Italian",
+  "platform": "macos"
+ },
+ {
+  "id": "iu-macos-nutaaq",
+  "lang": "iu",
+  "name": "Inuktitut-Nutaaq",
+  "platform": "macos"
+ },
+ {
+  "id": "iu-macos-qwerty",
+  "lang": "iu",
+  "name": "Inuktitut-QWERTY",
+  "platform": "macos"
+ },
+ {
+  "id": "iu-macos-var",
+  "lang": "iu",
+  "name": "Inuttitut Nunavik",
+  "platform": "macos"
+ },
+ {
+  "id": "iu-macos",
+  "lang": "iu",
+  "name": "Inuktitut-Nunavut",
+  "platform": "macos"
+ },
+ {
+  "id": "ka-macos",
+  "lang": "ka",
+  "name": "Georgian-QWERTY",
+  "platform": "macos"
+ },
+ {
+  "id": "kk-macos",
+  "lang": "kk",
+  "name": "Kazakh",
+  "platform": "macos"
+ },
+ {
+  "id": "km-macos",
+  "lang": "km",
+  "name": "Khmer",
+  "platform": "macos"
+ },
+ {
+  "id": "kn-macos-qwerty",
+  "lang": "kn",
+  "name": "Kannada-QWERTY",
+  "platform": "macos"
+ },
+ {
+  "id": "kn-macos",
+  "lang": "kn",
+  "name": "Kannada",
+  "platform": "macos"
+ },
+ {
+  "id": "lt-macos",
+  "lang": "lt",
+  "name": "Lithuanian",
+  "platform": "macos"
+ },
+ {
+  "id": "lv-macos",
+  "lang": "lv",
+  "name": "Latvian",
+  "platform": "macos"
+ },
+ {
+  "id": "mi-macos",
+  "lang": "mi",
+  "name": "Maori",
+  "platform": "macos"
+ },
+ {
+  "id": "mk-macos",
+  "lang": "mk",
+  "name": "Macedonian",
+  "platform": "macos"
+ },
+ {
+  "id": "ml-macos-qwerty",
+  "lang": "ml",
+  "name": "Malayalam-QWERTY",
+  "platform": "macos"
+ },
+ {
+  "id": "ml-macos",
+  "lang": "ml",
+  "name": "Malayalam",
+  "platform": "macos"
+ },
+ {
+  "id": "ms-macos",
+  "lang": "ms",
+  "name": "Jawi-QWERTY",
+  "platform": "macos"
+ },
+ {
+  "id": "mt-macos",
+  "lang": "mt",
+  "name": "Maltese",
+  "platform": "macos"
+ },
+ {
+  "id": "my-macos",
+  "lang": "my",
+  "name": "Myanmar-QWERTY",
+  "platform": "macos"
+ },
+ {
+  "id": "nb-macos-extended-var",
+  "lang": "nb",
+  "name": "NorwegianSami-PC",
+  "platform": "macos"
+ },
+ {
+  "id": "nb-macos-extended",
+  "lang": "nb",
+  "name": "Norwegian Extended",
+  "platform": "macos"
+ },
+ {
+  "id": "nb-macos",
+  "lang": "nb",
+  "name": "Norwegian",
+  "platform": "macos"
+ },
+ {
+  "id": "ne-macos",
+  "lang": "ne",
+  "name": "Nepali",
+  "platform": "macos"
+ },
+ {
+  "id": "nl-be-macos",
+  "lang": "nl-BE",
+  "name": "Belgian",
+  "platform": "macos"
+ },
+ {
+  "id": "nl-macos",
+  "lang": "nl",
+  "name": "Dutch",
+  "platform": "macos"
+ },
+ {
+  "id": "or-macos-qwerty",
+  "lang": "or",
+  "name": "Oriya-QWERTY",
+  "platform": "macos"
+ },
+ {
+  "id": "or-macos",
+  "lang": "or",
+  "name": "Oriya",
+  "platform": "macos"
+ },
+ {
+  "id": "pa-macos-qwerty",
+  "lang": "pa",
+  "name": "Gurmukhi-QWERTY",
+  "platform": "macos"
+ },
+ {
+  "id": "pa-macos",
+  "lang": "pa",
+  "name": "Gurmukhi",
+  "platform": "macos"
+ },
+ {
+  "id": "pl-macos-extended",
+  "lang": "pl",
+  "name": "Polish Pro",
+  "platform": "macos"
+ },
+ {
+  "id": "pl-macos",
+  "lang": "pl",
+  "name": "Polish",
+  "platform": "macos"
+ },
+ {
+  "id": "ps-macos",
+  "lang": "ps",
+  "name": "Afghan Pashto",
+  "platform": "macos"
+ },
+ {
+  "id": "pt-pt-macos",
+  "lang": "pt-PT",
+  "name": "Portuguese",
+  "platform": "macos"
+ },
+ {
+  "id": "pt-macos-extended",
+  "lang": "pt",
+  "name": "Brazilian-ABNT2",
+  "platform": "macos"
+ },
+ {
+  "id": "pt-macos",
+  "lang": "pt",
+  "name": "Brazilian",
+  "platform": "macos"
+ },
+ {
+  "id": "ro-macos-extended",
+  "lang": "ro",
+  "name": "Romanian-Standard",
+  "platform": "macos"
+ },
+ {
+  "id": "ro-macos",
+  "lang": "ro",
+  "name": "Romanian",
+  "platform": "macos"
+ },
+ {
+  "id": "ru-macos-extended",
+  "lang": "ru",
+  "name": "RussianWin",
+  "platform": "macos"
+ },
+ {
+  "id": "ru-macos-qwerty",
+  "lang": "ru",
+  "name": "Russian - Phonetic",
+  "platform": "macos"
+ },
+ {
+  "id": "ru-macos",
+  "lang": "ru",
+  "name": "Russian",
+  "platform": "macos"
+ },
+ {
+  "id": "se-macos",
+  "lang": "se",
+  "name": "Northern Sami",
+  "platform": "macos"
+ },
+ {
+  "id": "si-macos-qwerty",
+  "lang": "si",
+  "name": "Sinhala-QWERTY",
+  "platform": "macos"
+ },
+ {
+  "id": "si-macos",
+  "lang": "si",
+  "name": "Sinhala",
+  "platform": "macos"
+ },
+ {
+  "id": "sk-macos-qwerty",
+  "lang": "sk",
+  "name": "Slovak-QWERTY",
+  "platform": "macos"
+ },
+ {
+  "id": "sk-macos",
+  "lang": "sk",
+  "name": "Slovak",
+  "platform": "macos"
+ },
+ {
+  "id": "sl-macos",
+  "lang": "sl",
+  "name": "Slovenian",
+  "platform": "macos"
+ },
+ {
+  "id": "sr-latn-macos",
+  "lang": "sr-Latn",
+  "name": "Serbian-Latin",
+  "platform": "macos"
+ },
+ {
+  "id": "sr-macos",
+  "lang": "sr",
+  "name": "Serbian",
+  "platform": "macos"
+ },
+ {
+  "id": "sv-macos-extended-var",
+  "lang": "sv",
+  "name": "SwedishSami-PC",
+  "platform": "macos"
+ },
+ {
+  "id": "sv-macos-extended",
+  "lang": "sv",
+  "name": "Swedish - Pro",
+  "platform": "macos"
+ },
+ {
+  "id": "sv-macos",
+  "lang": "sv",
+  "name": "Swedish",
+  "platform": "macos"
+ },
+ {
+  "id": "te-macos-qwerty",
+  "lang": "te",
+  "name": "Telugu-QWERTY",
+  "platform": "macos"
+ },
+ {
+  "id": "te-macos",
+  "lang": "te",
+  "name": "Telugu",
+  "platform": "macos"
+ },
+ {
+  "id": "th-macos-patta",
+  "lang": "th",
+  "name": "Thai-PattaChote",
+  "platform": "macos"
+ },
+ {
+  "id": "th-macos",
+  "lang": "th",
+  "name": "Thai",
+  "platform": "macos"
+ },
+ {
+  "id": "tr-macos-qwerty-var",
+  "lang": "tr",
+  "name": "Turkish-QWERTY-PC",
+  "platform": "macos"
+ },
+ {
+  "id": "tr-macos-qwerty",
+  "lang": "tr",
+  "name": "Turkish-QWERTY",
+  "platform": "macos"
+ },
+ {
+  "id": "tr-macos",
+  "lang": "tr",
+  "name": "Turkish",
+  "platform": "macos"
+ },
+ {
+  "id": "ug-macos",
+  "lang": "ug",
+  "name": "Uyghur",
+  "platform": "macos"
+ },
+ {
+  "id": "uk-macos",
+  "lang": "uk",
+  "name": "Ukrainian",
+  "platform": "macos"
+ },
+ {
+  "id": "ur-macos",
+  "lang": "ur",
+  "name": "Urdu",
+  "platform": "macos"
+ },
+ {
+  "id": "uz-arab-macos",
+  "lang": "uz-Arab",
+  "name": "Afghan Uzbek",
+  "platform": "macos"
+ },
+ {
+  "id": "vi-macos",
+  "lang": "vi",
+  "name": "Vietnamese",
+  "platform": "macos"
+ }
+]

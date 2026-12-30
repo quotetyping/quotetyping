@@ -1,0 +1,36 @@
+---
+import { CLOSEST, LOCALES } from '../i18n/locales';
+
+const ready = LOCALES.filter((l) => !l.draft).map((l) => l.id);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>QuoteTyping</title>
+    <link rel="canonical" href="/en/" />
+    <noscript>
+      <meta http-equiv="refresh" content="0;url=/en/" />
+    </noscript>
+    <script is:inline define:vars={{ ready, closest: CLOSEST }}>
+      const same = (want, has) => has.toLowerCase() === want.toLowerCase();
+      const base = (tag) => tag.split('-')[0];
+      let found;
+      for (const tag of navigator.languages ?? []) {
+        found =
+          ready.find((l) => same(tag, l)) ??
+          ready.find((l) => l === closest[tag]) ??
+          // zh-Hant-TW starts with zh-Hant.
+          ready.find((l) => same(tag.split('-', 2).join('-'), l)) ??
+          ready.find((l) => same(base(tag), l)) ??
+          ready.find((l) => same(base(tag), base(l)));
+        if (found) break;
+      }
+      location.replace(`/${found ?? 'en'}/`);
+    </script>
+  </head>
+  <body>
+    <a href="/en/">QuoteTyping</a>
+  </body>
+</html>

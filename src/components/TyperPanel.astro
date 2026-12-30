@@ -1,0 +1,114 @@
+---
+import { type MessageKey, translator } from '../i18n';
+import { EMAIL } from '../site';
+import Icon from './Icon.astro';
+
+interface Props {
+  locale: string;
+  hint?: MessageKey;
+  next?: MessageKey;
+  fresh?: boolean;
+}
+const { locale, hint = 'test.keysHint', next = 'test.next', fresh = true } = Astro.props;
+const t = translator(locale);
+---
+
+<div class="progress">
+  <div class="bar">
+    <i></i>
+  </div>
+  <span id="counter"></span>
+  <span class="live" id="live"></span>
+  <span class="note err" id="warn" role="status" hidden></span>
+  {fresh && (
+    <button type="button" class="pill fresh" data-act="fresh" aria-label={t('race.new')}>
+      <Icon name="again" />
+      <span>{t('race.new')}</span>
+    </button>
+  )}
+</div>
+
+<div class="test-area">
+  <div id="typer" data-label={t('test.input')}></div>
+  <div class="test-over" id="over" aria-hidden="true"></div>
+</div>
+<p class="note" id="message" hidden>
+  <span></span>
+  <slot name="message" />
+</p>
+<p class="source" id="source"></p>
+
+<slot name="editor" />
+<div id="result" hidden>
+  <h2 class="sr-only">{t('result.title')}</h2>
+  <slot name="verdict" />
+  <div class="result-big">
+    <div>
+      <small data-r="unit"></small>
+      <b data-r="speed"></b>
+      <span class="alt" data-r="alt"></span>
+    </div>
+    <div>
+      <small>{t('result.accuracy')}</small>
+      <b data-r="acc"></b>
+    </div>
+    <dl class="result-small">
+      <dt>{t('result.raw')}</dt>
+      <dd data-r="raw"></dd>
+      <dt>{t('result.chars')}</dt>
+      <dd data-r="chars" title={t('result.charsHint')}></dd>
+      <dt>{t('result.time')}</dt>
+      <dd data-r="time"></dd>
+    </dl>
+  </div>
+  <p class="record" data-r="record"></p>
+  <p class="record" data-r="goal"></p>
+  <div class="chart" data-r="chart" title={t('result.chartHint')}></div>
+  <p class="result-errors" data-r="errors"></p>
+  <div class="row result-actions">
+    <slot name="actions" />
+    <button type="button" class="btn" data-act="again">
+      <Icon name="again" />
+      <span>{t('test.again')}</span>
+    </button>
+    <button type="button" class="btn" data-share="open" hidden>
+      <Icon name="share" />
+      <span>{t('share.open')}</span>
+    </button>
+    <button type="button" class="btn pri" data-act="new">
+      {t(next)}
+    </button>
+  </div>
+  {EMAIL && (
+    <p class="report">
+      <a href={`mailto:${EMAIL}`} data-report={EMAIL} hidden>
+        {t('report.text')}
+      </a>
+    </p>
+  )}
+</div>
+<dialog class="share" id="share" aria-label={t('share.title')}>
+  <div>
+    <img width="1200" height="630" alt="" />
+    <div class="row">
+      <button type="button" class="btn pri" data-share="send" hidden>
+        {t('share.send')}
+      </button>
+      <a class="btn" data-share="download">
+        {t('share.download')}
+      </a>
+      <button type="button" class="btn" data-share="copy" hidden>
+        {t('share.copy')}
+      </button>
+      <button type="button" class="btn" data-share="close">
+        {t('share.close')}
+      </button>
+    </div>
+    <p class="record" data-share="status" role="status"></p>
+  </div>
+</dialog>
+
+<div class="kb" aria-hidden="true"></div>
+<p class="hint">
+  {t(hint)} · {t('test.leave')}
+</p>

@@ -1,0 +1,30 @@
+{
+ "language": "csharp",
+ "snippets": [
+  "string name = args.Length > 0 ? args[0] : \"world\";\nConsole.WriteLine($\"Hello, {name}!\");\nConsole.WriteLine($\"Today is {DateTime.Now:dddd}.\");",
+  "var numbers = new List<int> { 3, 1, 4, 1, 5, 9 };\nvar evens = numbers.Where(n => n % 2 == 0).ToList();\nint total = numbers.Sum();\nConsole.WriteLine($\"{evens.Count} even, total {total}\");",
+  "public record Point(double X, double Y)\n{\n    public double Length => Math.Sqrt(X * X + Y * Y);\n}",
+  "public class Account\n{\n    public decimal Balance { get; private set; }\n\n    public void Deposit(decimal amount)\n    {\n        if (amount <= 0)\n            throw new ArgumentOutOfRangeException(nameof(amount));\n        Balance += amount;\n    }\n}",
+  "static bool IsPrime(int n)\n{\n    if (n < 2) return false;\n    for (int d = 2; d * d <= n; d++)\n    {\n        if (n % d == 0) return false;\n    }\n    return true;\n}",
+  "static async Task<int> CountLinesAsync(string path)\n{\n    string text = await File.ReadAllTextAsync(path);\n    return text.Split('\\n').Length;\n}",
+  "var counts = new Dictionary<string, int>();\nforeach (string word in \"the cat and the dog\".Split(' '))\n{\n    counts[word] = counts.GetValueOrDefault(word) + 1;\n}\nConsole.WriteLine(counts[\"the\"]);",
+  "static string Describe(object value) => value switch\n{\n    null => \"nothing\",\n    int n when n < 0 => \"negative\",\n    int => \"number\",\n    string { Length: 0 } => \"empty text\",\n    _ => value.ToString() ?? \"unknown\",\n};",
+  "public interface IShape\n{\n    double Area { get; }\n}\n\npublic class Square(double side) : IShape\n{\n    public double Area => side * side;\n}",
+  "if (int.TryParse(Console.ReadLine(), out int number))\n{\n    Console.WriteLine(number * 2);\n}\nelse\n{\n    Console.WriteLine(\"That is not a number.\");\n}",
+  "using var reader = new StreamReader(\"notes.txt\");\nwhile (reader.ReadLine() is { } line)\n{\n    Console.WriteLine(line.Trim());\n}",
+  "static IEnumerable<int> Fibonacci()\n{\n    int a = 0, b = 1;\n    while (true)\n    {\n        yield return a;\n        (a, b) = (b, a + b);\n    }\n}",
+  "public enum Season { Spring, Summer, Autumn, Winter }\n\npublic static class SeasonExtensions\n{\n    public static Season Next(this Season season) =>\n        (Season)(((int)season + 1) % 4);\n}",
+  "var people = new[]\n{\n    new { Name = \"Ann\", Age = 31 },\n    new { Name = \"Bob\", Age = 25 },\n};\nvar names = people.OrderBy(p => p.Age).Select(p => p.Name);\nConsole.WriteLine(string.Join(\", \", names));",
+  "try\n{\n    var config = File.ReadAllText(\"config.json\");\n    Console.WriteLine(config.Length);\n}\ncatch (FileNotFoundException e)\n{\n    Console.Error.WriteLine($\"Missing file: {e.FileName}\");\n}",
+  "public class Stack<T>\n{\n    private readonly List<T> items = new();\n\n    public void Push(T item) => items.Add(item);\n    public bool IsEmpty => items.Count == 0;\n    public T Peek() => items[^1];\n}",
+  "static void Swap<T>(ref T a, ref T b)\n{\n    T saved = a;\n    a = b;\n    b = saved;\n}",
+  "var timer = System.Diagnostics.Stopwatch.StartNew();\nawait Task.Delay(100);\ntimer.Stop();\nConsole.WriteLine($\"{timer.ElapsedMilliseconds} ms\");",
+  "public class Button\n{\n    public event EventHandler? Clicked;\n\n    public void Click()\n    {\n        Clicked?.Invoke(this, EventArgs.Empty);\n    }\n}",
+  "int[] values = { 5, 8, 13, 21, 34 };\nint[] middle = values[1..4];\nint last = values[^1];\nConsole.WriteLine($\"{middle.Length} items, last {last}\");",
+  "static string Reverse(string text)\n{\n    char[] letters = text.ToCharArray();\n    Array.Reverse(letters);\n    return new string(letters);\n}",
+  "static int Gcd(int a, int b)\n{\n    while (b != 0)\n    {\n        (a, b) = (b, a % b);\n    }\n    return a;\n}",
+  "public abstract class Animal\n{\n    public required string Name { get; init; }\n    public abstract string Sound();\n    public override string ToString() => $\"{Name}: {Sound()}\";\n}",
+  "var random = new Random();\nvar dice = Enumerable.Range(0, 5).Select(_ => random.Next(1, 7));\nforeach (int value in dice)\n{\n    Console.Write($\"{value} \");\n}",
+  "static (int Min, int Max) Range(int[] items)\n{\n    int min = items[0], max = items[0];\n    foreach (int item in items)\n    {\n        min = Math.Min(min, item);\n        max = Math.Max(max, item);\n    }\n    return (min, max);\n}"
+ ]
+}

@@ -1,0 +1,85 @@
+---
+import { splitDoc, withKeys } from '../build/doc-html';
+import { translator } from '../i18n';
+import { dirOf } from '../i18n/locales';
+import Icon, { type IconName } from './Icon.astro';
+
+export type DocKind = 'text' | 'faq' | 'cards' | 'keys' | 'news';
+interface Props {
+  locale: string;
+  lang?: string;
+  title: string;
+  lead: string;
+  icon: IconName;
+  html?: string | undefined;
+  kind?: DocKind | undefined;
+}
+const { locale, lang = locale, title, lead, icon, html = '', kind = 'text' } = Astro.props;
+const t = translator(locale);
+const { intro, parts } = splitDoc(kind === 'keys' ? withKeys(html) : html);
+const contents = kind === 'text' && parts.length > 3;
+---
+
+<div class={`doc doc-${kind}`}>
+  <header class="doc-head">
+    <span class="doc-icon">
+      <Icon name={icon} />
+    </span>
+    <div>
+      <h1 lang={lang} dir={dirOf(lang)}>
+        {title}
+      </h1>
+      <p lang={lang} dir={dirOf(lang)}>
+        {lead}
+      </p>
+      <slot name="actions" />
+    </div>
+  </header>
+  <slot name="before" />
+  {html && (
+    <div class:list={['doc-main', { 'with-contents': contents }]}>
+      <article class="prose" lang={lang} dir={dirOf(lang)}>
+        {intro && <div class="doc-intro" set:html={intro} />}
+        {parts.map((p, i) =>
+          kind === 'faq' ? (
+            <details class="doc-part" open={i === 0}>
+              <summary>
+                <h2 id={p.id} set:html={p.title} />
+              </summary>
+              <div set:html={p.body} />
+            </details>
+          ) : (
+            <section class="doc-part">
+              <h2 id={p.id} set:html={p.title} />
+              <Fragment set:html={p.body} />
+            </section>
+          ),
+        )}
+      </article>
+      {contents && (
+        <nav class="contents" aria-label={t('doc.contents')}>
+          <b>{t('doc.contents')}</b>
+          <ol lang={lang} dir={dirOf(lang)}>
+            {parts.map((p) => (
+              <li>
+                <a href={`#${p.id}`} set:html={p.title} />
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )}
+    </div>
+  )}
+  <slot />
+</div>
+
+<script>
+  // A link to a question opens it.
+  const open = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const part = id && document.getElementById(id)?.closest('details');
+    if (part) part.open = true;
+  };
+  addEventListener('hashchange', open);
+  open();
+</script>

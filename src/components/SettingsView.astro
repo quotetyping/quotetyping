@@ -1,0 +1,239 @@
+---
+import { ACCENTS, SCHEMA, type SettingKey } from '../app/settings';
+import { THEMES } from '../app/themes';
+import { type MessageKey, translator } from '../i18n';
+
+interface Props {
+  locale: string;
+}
+const { locale } = Astro.props;
+const t = translator(locale);
+
+type Group = { id: 'look' | 'behavior' | 'sound' | 'lessons' | 'goal'; keys: SettingKey[] };
+const MAIN: Group[] = [
+  { id: 'look', keys: ['accent', 'fontSize', 'caret', 'keyboard'] },
+  { id: 'behavior', keys: ['unit', 'sound', 'stopErr', 'live'] },
+];
+const LEFT: Group[] = [
+  { id: 'look', keys: ['view', 'smooth', 'focus', 'hideExtra', 'anim'] },
+  { id: 'sound', keys: ['volume', 'errSound'] },
+  { id: 'lessons', keys: ['lessonLength', 'lessonOrder'] },
+];
+const RIGHT: Group[] = [
+  {
+    id: 'behavior',
+    keys: ['count', 'time', 'spaceFinish', 'noBack', 'pauseBlur', 'warnCaps', 'warnLayout'],
+  },
+  { id: 'goal', keys: ['dailyGoal', 'streak'] },
+];
+const THEME: Group[] = [{ id: 'look', keys: ['theme'] }];
+const BLOCKS: { cls: string; columns: Group[][] }[] = [
+  { cls: 'set-theme', columns: [THEME] },
+  { cls: 'set-main', columns: MAIN.map((g) => [g]) },
+  { cls: 'set-rest', columns: [LEFT, RIGHT] },
+];
+
+const SLIDERS: SettingKey[] = ['fontSize', 'volume'];
+const label = (key: SettingKey, v: string | number) =>
+  typeof v === 'number'
+    ? String(v)
+    : key === 'unit'
+      ? t(`unit.${v}` as MessageKey)
+      : t(`opt.${v}` as MessageKey);
+---
+
+<div id="settings" data-locale={locale}>
+  <p class="note toast" id="settings-note" role="status" hidden></p>
+  {BLOCKS.map((block) => (
+    <>
+      {block.cls === 'set-rest' && <h2 class="set-more">{t('set.more')}</h2>}
+      <div class={block.cls}>
+        {block.columns.map((groups) => (
+          <div>
+            {groups.map((g) => (
+              <section>
+                {block.cls !== 'set-theme' && (
+                  <h2 class="set-title">{t(`set.group.${g.id}` as MessageKey)}</h2>
+                )}
+                {g.keys.map((key) => {
+                  const spec = SCHEMA[key];
+                  const id = `set-${key}`;
+                  return (
+                    <div class:list={['set', { wide: key === 'theme' }]}>
+                      <div>
+                        <h3 id={id}>{t(`set.${key}` as MessageKey)}</h3>
+                        <p id={`${id}-hint`}>{t(`set.${key}.hint` as MessageKey)}</p>
+                      </div>
+                      {key === 'theme' ? (
+                        <div class="themes" role="radiogroup" aria-labelledby={id} data-key={key}>
+                          {THEMES.map((th) => (
+                            <button
+                              type="button"
+                              role="radio"
+                              aria-checked="false"
+                              data-value={th.id}
+                              style={`--tb:${th.colors[0]};--ta:${th.colors[1]};--tt:${th.colors[2]};--te:${th.colors[3]}`}
+                            >
+                              <i />
+                              {t(`theme.${th.id}` as MessageKey)}
+                            </button>
+                          ))}
+                        </div>
+                      ) : key === 'accent' ? (
+                        <div>
+                          <div
+                            class="seg accents"
+                            role="radiogroup"
+                            aria-labelledby={id}
+                            data-key={key}
+                          >
+                            {ACCENTS.map((c) =>
+                              c === 'auto' ? (
+                                <button
+                                  type="button"
+                                  role="radio"
+                                  aria-checked="false"
+                                  data-value={c}
+                                >
+                                  {t('opt.auto')}
+                                </button>
+                              ) : (
+                                <button
+                                  type="button"
+                                  role="radio"
+                                  aria-checked="false"
+                                  data-value={c}
+                                  aria-label={t(`accent.${c.slice(1)}` as MessageKey)}
+                                  style={`--c:${c}`}
+                                />
+                              ),
+                            )}
+                          </div>
+                        </div>
+                      ) : spec.kind === 'range' ? (
+                        <div>
+                          {key === 'fontSize' && (
+                            <span class="font-sample" aria-hidden="true">
+                              Aa
+                            </span>
+                          )}
+                          <input
+                            class={SLIDERS.includes(key) ? undefined : 'field'}
+                            type={SLIDERS.includes(key) ? 'range' : 'number'}
+                            min={spec.min}
+                            max={spec.max}
+                            step={spec.step}
+                            data-key={key}
+                            aria-labelledby={id}
+                            aria-describedby={`${id}-hint`}
+                          />
+                          {SLIDERS.includes(key) && <output data-out={key} />}
+                          {key === 'volume' && (
+                            <button type="button" class="pill" data-act="listen">
+                              {t('set.listen')}
+                            </button>
+                          )}
+                        </div>
+                      ) : (
+                        <div>
+                          <div class="seg" role="radiogroup" aria-labelledby={id} data-key={key}>
+                            {spec.kind === 'choice'
+                              ? spec.values.map((v) => (
+                                  <button
+                                    type="button"
+                                    role="radio"
+                                    aria-checked="false"
+                                    data-value={v}
+                                  >
+                                    {label(key, v)}
+                                  </button>
+                                ))
+                              : ['false', 'true'].map((v) => (
+                                  <button
+                                    type="button"
+                                    role="radio"
+                                    aria-checked="false"
+                                    data-value={v}
+                                  >
+                                    {t(v === 'true' ? 'opt.on' : 'opt.off')}
+                                  </button>
+                                ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </section>
+            ))}
+          </div>
+        ))}
+      </div>
+    </>
+  ))}
+
+  <section class="set-data">
+    <h2 class="set-title">{t('set.group.data')}</h2>
+    <div class="set">
+      <div>
+        <h3>{t('set.backup')}</h3>
+        <p>{t('set.backup.hint')}</p>
+      </div>
+      <div>
+        <button type="button" class="pill" data-act="export">
+          {t('set.export')}
+        </button>
+        <button type="button" class="pill" data-act="import">
+          {t('set.import')}
+        </button>
+        <input type="file" id="import-file" accept=".json,application/json" hidden />
+      </div>
+    </div>
+    <div class="set wide">
+      <div>
+        <h3>{t('set.records')}</h3>
+        <p>{t('set.records.hint')}</p>
+      </div>
+      <div>
+        <p id="no-records">{t('set.records.none')}</p>
+        <table class="history" id="records" hidden>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="set">
+      <div>
+        <h3>{t('set.clear')}</h3>
+        <p>{t('set.clear.hint')}</p>
+      </div>
+      <div>
+        {(['settings', 'records', 'lessons', 'books', 'games'] as const).map((v) => (
+          <button type="button" class="pill" data-act="clear" data-value={v}>
+            {t(`set.clear.${v}`)}
+          </button>
+        ))}
+      </div>
+    </div>
+    <div class="set">
+      <div>
+        <h3>{t('set.deleteAll')}</h3>
+        <p>{t('set.deleteAll.hint')}</p>
+      </div>
+      <div>
+        <button type="button" class="pill danger" data-act="delete-all">
+          {t('set.deleteAll.button')}
+        </button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  import { SettingsPage } from '../app/settings-page';
+  import { start } from '../app/start';
+  import { getStore } from '../app/store';
+
+  void start(document.getElementById('settings'), (root, locale) =>
+    new SettingsPage(root, getStore(), locale).load(),
+  );
+</script>

@@ -1,0 +1,1 @@
+{"lang":"bn","name":"Bangla","native":"বাংলা","dir":"ltr","layouts":["bn-windows","bn-macos","bn-macos-qwerty","bn-windows-legacy","bn-windows-qwerty"],"words":[{"tier":200,"file":"words-200.json","count":200},{"tier":1000,"file":"words-1000.json","count":1000},{"tier":5000,"file":"words-5000.json","count":5407}],"texts":{"count":2396}}

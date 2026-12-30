@@ -1,0 +1,12 @@
+---
+import Page from '../../../layouts/Page.astro';
+import SettingsView from '../../../components/SettingsView.astro';
+import { localePaths } from '../../../i18n/locales';
+
+export const getStaticPaths = localePaths;
+const { locale } = Astro.params;
+---
+
+<Page locale={locale} page="settings" section="settings">
+  <SettingsView locale={locale} />
+</Page>

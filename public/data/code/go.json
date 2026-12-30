@@ -1,0 +1,30 @@
+{
+ "language": "go",
+ "snippets": [
+  "func main() {\n    name := \"world\"\n    fmt.Printf(\"Hello, %s!\\n\", name)\n}",
+  "func factorial(n int) int {\n    if n <= 1 {\n        return 1\n    }\n    return n * factorial(n-1)\n}",
+  "type Point struct {\n    X, Y float64\n}\n\nfunc (p Point) Distance(q Point) float64 {\n    return math.Hypot(p.X-q.X, p.Y-q.Y)\n}",
+  "func divide(a, b float64) (float64, error) {\n    if b == 0 {\n        return 0, errors.New(\"division by zero\")\n    }\n    return a / b, nil\n}",
+  "func countWords(text string) map[string]int {\n    counts := make(map[string]int)\n    for _, word := range strings.Fields(text) {\n        counts[word]++\n    }\n    return counts\n}",
+  "func readLines(path string) ([]string, error) {\n    data, err := os.ReadFile(path)\n    if err != nil {\n        return nil, fmt.Errorf(\"read %s: %w\", path, err)\n    }\n    return strings.Split(string(data), \"\\n\"), nil\n}",
+  "type Shape interface {\n    Area() float64\n}\n\ntype Square struct{ Side float64 }\n\nfunc (s Square) Area() float64 { return s.Side * s.Side }",
+  "func squares(numbers []int) <-chan int {\n    out := make(chan int)\n    go func() {\n        defer close(out)\n        for _, n := range numbers {\n            out <- n * n\n        }\n    }()\n    return out\n}",
+  "func runAll(tasks []func()) {\n    var wg sync.WaitGroup\n    for _, task := range tasks {\n        wg.Add(1)\n        go func() {\n            defer wg.Done()\n            task()\n        }()\n    }\n    wg.Wait()\n}",
+  "func isPrime(n int) bool {\n    if n < 2 {\n        return false\n    }\n    for d := 2; d*d <= n; d++ {\n        if n%d == 0 {\n            return false\n        }\n    }\n    return true\n}",
+  "func filter[T any](items []T, keep func(T) bool) []T {\n    var result []T\n    for _, item := range items {\n        if keep(item) {\n            result = append(result, item)\n        }\n    }\n    return result\n}",
+  "type Stack struct {\n    items []int\n}\n\nfunc (s *Stack) Push(item int) {\n    s.items = append(s.items, item)\n}\n\nfunc (s *Stack) Len() int {\n    return len(s.items)\n}",
+  "func handler(w http.ResponseWriter, r *http.Request) {\n    name := r.URL.Query().Get(\"name\")\n    if name == \"\" {\n        http.Error(w, \"missing name\", http.StatusBadRequest)\n        return\n    }\n    fmt.Fprintf(w, \"Hello, %s!\", name)\n}",
+  "func grade(score int) string {\n    switch {\n    case score >= 90:\n        return \"A\"\n    case score >= 75:\n        return \"B\"\n    default:\n        return \"C\"\n    }\n}",
+  "func reverse(text string) string {\n    runes := []rune(text)\n    for i, j := 0, len(runes)-1; i < j; i, j = i+1, j-1 {\n        runes[i], runes[j] = runes[j], runes[i]\n    }\n    return string(runes)\n}",
+  "type Counter struct {\n    mu sync.Mutex\n    value int\n}\n\nfunc (c *Counter) Add(n int) {\n    c.mu.Lock()\n    defer c.mu.Unlock()\n    c.value += n\n}",
+  "func waitFor(done <-chan struct{}) error {\n    select {\n    case <-done:\n        return nil\n    case <-time.After(2 * time.Second):\n        return errors.New(\"timeout\")\n    }\n}",
+  "func printSorted(scores map[string]int) {\n    names := make([]string, 0, len(scores))\n    for name := range scores {\n        names = append(names, name)\n    }\n    sort.Strings(names)\n    for _, name := range names {\n        fmt.Println(name, scores[name])\n    }\n}",
+  "type User struct {\n    Name string `json:\"name\"`\n    Age int `json:\"age\"`\n}\n\nfunc parseUser(data []byte) (User, error) {\n    var user User\n    err := json.Unmarshal(data, &user)\n    return user, err\n}",
+  "const (\n    Debug = iota\n    Info\n    Error\n)\n\nvar names = [...]string{\"debug\", \"info\", \"error\"}",
+  "func gcd(a, b int) int {\n    for b != 0 {\n        a, b = b, a%b\n    }\n    return a\n}",
+  "func fibonacci() func() int {\n    a, b := 0, 1\n    return func() int {\n        value := a\n        a, b = b, a+b\n        return value\n    }\n}",
+  "func sum(values ...int) (total int) {\n    for _, v := range values {\n        total += v\n    }\n    return\n}",
+  "func double(text string) (int, error) {\n    n, err := strconv.Atoi(strings.TrimSpace(text))\n    if err != nil {\n        return 0, err\n    }\n    return n * 2, nil\n}",
+  "func measure(name string, work func()) {\n    start := time.Now()\n    work()\n    fmt.Printf(\"%s took %v\\n\", name, time.Since(start))\n}"
+ ]
+}

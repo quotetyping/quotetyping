@@ -1,0 +1,54 @@
+---
+import { translator } from '../i18n';
+import PracticePicker from './PracticePicker.astro';
+
+interface Props {
+  locale: string;
+}
+const { locale } = Astro.props;
+const t = translator(locale);
+---
+
+<section class="test" id="falling" data-locale={locale}>
+  <div class="row toolbar">
+    <PracticePicker locale={locale} />
+    <a class="pill" href={`/${locale}/games/`}>
+      {t('games.all')}
+    </a>
+  </div>
+  <div class="row falling-status">
+    <span id="score"></span>
+    <span id="level"></span>
+    <span id="lives" role="img"></span>
+    <span id="best"></span>
+  </div>
+  <div class="falling-field" id="field">
+    <div class="falling-over" id="over" hidden>
+      <p id="over-text" role="status"></p>
+      <button type="button" class="btn pri" data-act="play"></button>
+    </div>
+  </div>
+  <input
+    class="field falling-line"
+    id="line"
+    type="text"
+    autocomplete="off"
+    autocorrect="off"
+    autocapitalize="off"
+    spellcheck="false"
+    enterkeyhint="next"
+    aria-label={t('falling.line')}
+    disabled
+  />
+  <p class="hint" id="falling-hint"></p>
+</section>
+
+<script>
+  import { FallingPage } from '../app/falling-page';
+  import { start } from '../app/start';
+  import { getStore } from '../app/store';
+
+  void start(document.getElementById('falling'), (root, locale) =>
+    new FallingPage(root, getStore(), locale).load(),
+  );
+</script>

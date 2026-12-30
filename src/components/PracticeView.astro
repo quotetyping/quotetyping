@@ -1,0 +1,52 @@
+---
+import { translator } from '../i18n';
+import PracticePicker from './PracticePicker.astro';
+import TyperPanel from './TyperPanel.astro';
+
+interface Props {
+  locale: string;
+}
+const { locale } = Astro.props;
+const t = translator(locale);
+---
+
+<section class="test" id="practice" data-locale={locale}>
+  <div class="row toolbar">
+    <PracticePicker locale={locale} />
+  </div>
+  <div class="theory">
+    <h2>{t('practice.title')}</h2>
+    <p id="weak-note"></p>
+    <ul class="new-keys" id="weak-keys" aria-label={t('practice.title')} hidden></ul>
+    <p class="choose-keys">
+      <label for="practice-keys">{t('practice.choose')}</label>
+      <input
+        id="practice-keys"
+        class="field"
+        maxlength="24"
+        autocomplete="off"
+        spellcheck="false"
+        aria-describedby="practice-keys-hint"
+      />
+      <small id="practice-keys-hint">{t('practice.chooseHint')}</small>
+    </p>
+  </div>
+  <TyperPanel locale={locale} hint="test.keysHintText">
+    <p slot="verdict" class="verdict" id="verdict" role="status"></p>
+  </TyperPanel>
+  <div id="practice-heat" hidden>
+    <h2 class="set-title">{t('stats.keys')}</h2>
+    <p class="note">{t('stats.keysHint')}</p>
+    <div class="kb heat" aria-hidden="true"></div>
+  </div>
+</section>
+
+<script>
+  import { PracticePage } from '../app/practice-page';
+  import { start } from '../app/start';
+  import { getStore } from '../app/store';
+
+  void start(document.getElementById('practice'), (root, locale) =>
+    new PracticePage(root, getStore(), locale).load(),
+  );
+</script>

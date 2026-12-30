@@ -1,0 +1,99 @@
+---
+import { readFileSync } from 'node:fs';
+import Doc from '../../../components/Doc.astro';
+import Icon from '../../../components/Icon.astro';
+import Keyboard from '../../../components/Keyboard.astro';
+import type { Layout } from '../../../data/types';
+import { loadCatalog, translator } from '../../../i18n';
+import { type Guide, guides } from '../../../i18n/guides';
+import { guideIcon } from '../../../i18n/guide-icons';
+import { LOCALES } from '../../../i18n/locales';
+import { layoutName } from '../../../data/layout-name';
+import Base from '../../../layouts/Base.astro';
+import { article, breadcrumbs } from '../../../i18n/structured';
+
+export async function getStaticPaths() {
+  const all = await Promise.all(
+    LOCALES.map(async ({ id }) => {
+      const list = await guides(id);
+      return list.map((guide, i) => ({
+        params: { locale: id, guide: guide.slug },
+        props: { guide, next: list[i + 1] },
+      }));
+    }),
+  );
+  return all.flat();
+}
+interface Props {
+  guide: Guide;
+  next?: Guide;
+}
+const { locale } = Astro.params;
+const { guide, next } = Astro.props;
+await loadCatalog(locale);
+const t = translator(locale);
+const { title, description, keyboards = [] } = guide.entry.data;
+const layouts = keyboards.map(
+  (id) => JSON.parse(readFileSync(`public/data/layouts/${id}.json`, 'utf8')) as Layout,
+);
+const base = `/${locale}/`;
+const at = (path: string) => new URL(path, Astro.site).href;
+const url = at(Astro.url.pathname);
+const data = [
+  article(url, locale, title, description),
+  breadcrumbs([
+    ['QuoteTyping', at(base)],
+    [t('guides.title'), at(`${base}guides/`)],
+    [title, url],
+  ]),
+];
+---
+
+<Base
+  lang={locale}
+  title={`${title} · QuoteTyping`}
+  {description}
+  {data}
+  back={{ href: `${base}guides/`, label: t('guides.all') }}
+>
+  <Doc
+    {locale}
+    {title}
+    lead={description}
+    icon={guideIcon(guide.slug)}
+    html={guide.entry.rendered?.html}
+  >
+    {layouts.length > 0 && (
+      <div class="doc-boards">
+        {layouts.map((layout) => (
+          <figure class="layout">
+            <Keyboard layout={layout} />
+            <figcaption>{layoutName(layout, locale)}</figcaption>
+          </figure>
+        ))}
+      </div>
+    )}
+    <div class="doc-end">
+      <p class="start">
+        <a class="btn pri" href={base}>
+          {t('typing.test')}
+        </a>
+        <a class="btn" href={`${base}lessons/`}>
+          {t('typing.lessons')}
+        </a>
+      </p>
+      {next && (
+        <a class="doc-next" href={`${base}guides/${next.slug}/`}>
+          <span class="doc-icon small">
+            <Icon name={guideIcon(next.slug)} />
+          </span>
+          <span>
+            <small>{t('guides.next')}</small>
+            <b>{next.entry.data.title}</b>
+          </span>
+          <Icon name="next" />
+        </a>
+      )}
+    </div>
+  </Doc>
+</Base>

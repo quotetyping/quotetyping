@@ -1,0 +1,12 @@
+---
+interface Props {
+  label?: string;
+}
+const { label = 'QuoteTyping' } = Astro.props;
+---
+
+<svg class="logo" viewBox="0 0 32 32" role="img" aria-label={label}>
+  <!-- A Q whose tail is a key being pressed. Drawn again in src/app/share.ts and public/favicon.svg. -->
+  <circle cx="14.5" cy="14.5" r="9.5" class="lg1"></circle>
+  <path d="M19.5 19.5 27 27" class="lg2"></path>
+</svg>

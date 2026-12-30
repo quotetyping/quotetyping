@@ -1,0 +1,30 @@
+{
+ "language": "rust",
+ "snippets": [
+  "fn main() {\n    let name = \"world\";\n    println!(\"Hello, {name}!\");\n}",
+  "fn factorial(n: u64) -> u64 {\n    match n {\n        0 | 1 => 1,\n        _ => n * factorial(n - 1),\n    }\n}",
+  "#[derive(Debug, Clone, PartialEq)]\nstruct Point {\n    x: f64,\n    y: f64,\n}\n\nimpl Point {\n    fn distance(&self, other: &Point) -> f64 {\n        (self.x - other.x).hypot(self.y - other.y)\n    }\n}",
+  "fn divide(a: f64, b: f64) -> Result<f64, String> {\n    if b == 0.0 {\n        return Err(\"division by zero\".to_string());\n    }\n    Ok(a / b)\n}",
+  "use std::collections::HashMap;\n\nfn count_words(text: &str) -> HashMap<&str, usize> {\n    let mut counts = HashMap::new();\n    for word in text.split_whitespace() {\n        *counts.entry(word).or_insert(0) += 1;\n    }\n    counts\n}",
+  "enum Shape {\n    Circle { radius: f64 },\n    Square { side: f64 },\n}\n\nfn area(shape: &Shape) -> f64 {\n    match shape {\n        Shape::Circle { radius } => 3.14159 * radius * radius,\n        Shape::Square { side } => side * side,\n    }\n}",
+  "fn sum_of_even_squares(numbers: &[i32]) -> i32 {\n    numbers\n        .iter()\n        .filter(|n| *n % 2 == 0)\n        .map(|n| n * n)\n        .sum()\n}",
+  "trait Animal {\n    fn name(&self) -> String;\n\n    fn greet(&self) -> String {\n        format!(\"I am {}\", self.name())\n    }\n}",
+  "fn longest<'a>(a: &'a str, b: &'a str) -> &'a str {\n    if a.len() >= b.len() {\n        a\n    } else {\n        b\n    }\n}",
+  "use std::fs;\nuse std::io;\n\nfn count_lines(path: &str) -> io::Result<usize> {\n    let content = fs::read_to_string(path)?;\n    Ok(content.lines().count())\n}",
+  "struct Stack<T> {\n    items: Vec<T>,\n}\n\nimpl<T> Stack<T> {\n    fn push(&mut self, item: T) {\n        self.items.push(item);\n    }\n\n    fn pop(&mut self) -> Option<T> {\n        self.items.pop()\n    }\n}",
+  "fn is_prime(n: u32) -> bool {\n    if n < 2 {\n        return false;\n    }\n    (2..).take_while(|d| d * d <= n).all(|d| n % d != 0)\n}",
+  "fn reverse_words(text: &str) -> String {\n    text.split(' ').rev().collect::<Vec<_>>().join(\" \")\n}\n\nfn is_palindrome(text: &str) -> bool {\n    text.chars().eq(text.chars().rev())\n}",
+  "fn first_word(text: &str) -> &str {\n    text.split_whitespace().next().unwrap_or(\"\")\n}",
+  "use std::fmt;\n\nstruct Money(u32);\n\nimpl fmt::Display for Money {\n    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {\n        write!(f, \"${}.{:02}\", self.0 / 100, self.0 % 100)\n    }\n}",
+  "use std::thread;\n\nfn run() {\n    let workers: Vec<_> = (0..4)\n        .map(|id| thread::spawn(move || id * 10))\n        .collect();\n    for worker in workers {\n        println!(\"{}\", worker.join().unwrap());\n    }\n}",
+  "fn largest<T: PartialOrd + Copy>(items: &[T]) -> Option<T> {\n    let mut best = *items.first()?;\n    for &item in items {\n        if item > best {\n            best = item;\n        }\n    }\n    Some(best)\n}",
+  "struct Fibonacci {\n    a: u64,\n    b: u64,\n}\n\nimpl Iterator for Fibonacci {\n    type Item = u64;\n\n    fn next(&mut self) -> Option<u64> {\n        (self.a, self.b) = (self.b, self.a + self.b);\n        Some(self.a)\n    }\n}",
+  "fn fizzbuzz(n: u32) -> String {\n    match (n % 3, n % 5) {\n        (0, 0) => \"FizzBuzz\".into(),\n        (0, _) => \"Fizz\".into(),\n        (_, 0) => \"Buzz\".into(),\n        _ => n.to_string(),\n    }\n}",
+  "fn parse_numbers(line: &str) -> Vec<i32> {\n    line.split(',')\n        .filter_map(|part| part.trim().parse().ok())\n        .collect()\n}",
+  "#[cfg(test)]\nmod tests {\n    #[test]\n    fn adds_numbers() {\n        assert_eq!(2 + 2, 4);\n    }\n}",
+  "fn make_adder(n: i32) -> impl Fn(i32) -> i32 {\n    move |x| x + n\n}\n\nfn twice(f: impl Fn(i32) -> i32, x: i32) -> i32 {\n    f(f(x))\n}",
+  "fn gcd(mut a: u32, mut b: u32) -> u32 {\n    while b != 0 {\n        let rest = a % b;\n        a = b;\n        b = rest;\n    }\n    a\n}",
+  "use std::sync::{Arc, Mutex};\n\nfn add(total: &Arc<Mutex<i32>>, amount: i32) {\n    let mut value = total.lock().unwrap();\n    *value += amount;\n}",
+  "fn describe(age: Option<u8>) -> &'static str {\n    match age {\n        Some(0..=12) => \"child\",\n        Some(13..=19) => \"teenager\",\n        Some(_) => \"adult\",\n        None => \"unknown\",\n    }\n}"
+ ]
+}

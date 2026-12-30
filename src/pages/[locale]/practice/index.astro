@@ -1,0 +1,12 @@
+---
+import Page from '../../../layouts/Page.astro';
+import PracticeView from '../../../components/PracticeView.astro';
+import { localePaths } from '../../../i18n/locales';
+
+export const getStaticPaths = localePaths;
+const { locale } = Astro.params;
+---
+
+<Page locale={locale} page="practice" section="practice">
+  <PracticeView locale={locale} />
+</Page>

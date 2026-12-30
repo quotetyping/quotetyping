@@ -1,0 +1,43 @@
+---
+import Doc from '../../../components/Doc.astro';
+import Icon from '../../../components/Icon.astro';
+import { loadCatalog, translator } from '../../../i18n';
+import { guides } from '../../../i18n/guides';
+import { guideIcon } from '../../../i18n/guide-icons';
+import { LOCALES } from '../../../i18n/locales';
+import Base from '../../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const all = await Promise.all(
+    LOCALES.map(async ({ id }) => ({ id, count: (await guides(id)).length })),
+  );
+  return all.filter((l) => l.count).map((l) => ({ params: { locale: l.id } }));
+}
+const { locale } = Astro.params;
+await loadCatalog(locale);
+const t = translator(locale);
+const list = await guides(locale);
+---
+
+<Base
+  lang={locale}
+  title={`${t('guides.title')} · QuoteTyping`}
+  description={t('guides.description')}
+  back={{ href: `/${locale}/`, label: 'QuoteTyping' }}
+>
+  <Doc {locale} title={t('guides.title')} lead={t('guides.description')} icon="books">
+    <ul class="guides">
+      {list.map(({ slug, entry }) => (
+        <li>
+          <a href={`/${locale}/guides/${slug}/`}>
+            <span class="doc-icon small">
+              <Icon name={guideIcon(slug)} />
+            </span>
+            <h2>{entry.data.title}</h2>
+            <p>{entry.data.description}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </Doc>
+</Base>

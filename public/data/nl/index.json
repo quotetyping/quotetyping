@@ -1,0 +1,1 @@
+{"lang":"nl","name":"Dutch","native":"Nederlands","dir":"ltr","layouts":["nl-windows","nl-be-macos","nl-be-windows","nl-be-windows-var","nl-macos"],"words":[{"tier":200,"file":"words-200.json","count":200},{"tier":1000,"file":"words-1000.json","count":1000},{"tier":5000,"file":"words-5000.json","count":5783}],"texts":{"count":2423}}

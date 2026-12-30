@@ -1,0 +1,64 @@
+---
+import { readFileSync } from 'node:fs';
+import Doc from '../../../components/Doc.astro';
+import Keyboard from '../../../components/Keyboard.astro';
+import { layoutName } from '../../../data/layout-name';
+import type { LanguageIndex, Layout } from '../../../data/types';
+import { loadCatalog, SOURCE_LOCALE, translator } from '../../../i18n';
+import { type LanguagePage, languagePages } from '../../../i18n/languages';
+import { LOCALES } from '../../../i18n/locales';
+import Base from '../../../layouts/Base.astro';
+import { breadcrumbs } from '../../../i18n/structured';
+
+export async function getStaticPaths() {
+  const all = await Promise.all(
+    LOCALES.map(async ({ id }) =>
+      (await languagePages(id)).map((page) => ({
+        params: { locale: id, language: page.slug },
+        props: { page },
+      })),
+    ),
+  );
+  return all.flat();
+}
+interface Props {
+  page: LanguagePage;
+}
+const { locale } = Astro.params;
+const { lang, entry } = Astro.props.page;
+await loadCatalog(locale);
+const t = translator(locale);
+const read = <T,>(file: string) => JSON.parse(readFileSync(`public/data/${file}`, 'utf8')) as T;
+const index = read<LanguageIndex>(`${lang}/index.json`);
+const layout = read<Layout>(`layouts/${index.layouts[0]}.json`);
+const { title, description } = entry.data;
+const at = (path: string) => new URL(path, Astro.site).href;
+const data = [
+  breadcrumbs([
+    ['QuoteTyping', at(`/${locale}/`)],
+    [t('typing.title'), at(`/${locale}/typing/`)],
+    [title, at(Astro.url.pathname)],
+  ]),
+];
+const back =
+  locale === SOURCE_LOCALE
+    ? { href: `/${locale}/typing/`, label: t('typing.all') }
+    : { href: `/${locale}/`, label: 'QuoteTyping' };
+---
+
+<Base lang={locale} title={`${title} · QuoteTyping`} {description} {data} {back} ownLanguages>
+  <Doc {locale} {title} lead={description} icon="letters" html={entry.rendered?.html}>
+    <p slot="actions" class="start">
+      <a class="btn pri" href={`/${locale}/?lang=${lang}`}>
+        {t('typing.test')}
+      </a>
+      <a class="btn" href={`/${locale}/lessons/?lang=${lang}`}>
+        {t('typing.lessons')}
+      </a>
+    </p>
+    <figure slot="before" class="layout">
+      <Keyboard layout={layout} />
+      <figcaption>{t('typing.layout', { name: layoutName(layout, lang) })}</figcaption>
+    </figure>
+  </Doc>
+</Base>

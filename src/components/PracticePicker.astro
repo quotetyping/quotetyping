@@ -1,0 +1,49 @@
+---
+import { translator } from '../i18n';
+import Icon from './Icon.astro';
+
+interface Props {
+  locale: string;
+  lists?: boolean;
+}
+const { locale, lists } = Astro.props;
+const t = translator(locale);
+---
+
+<div class="picker" data-picker data-locale={locale} data-lists={lists ? '' : undefined}>
+  <button type="button" class="pill" aria-haspopup="dialog">
+    <Icon name="letters" />
+    <span>…</span>
+  </button>
+  <dialog class="choose">
+    <div>
+      <div role="tablist" aria-label={t('picker.title')}></div>
+      <label>
+        <Icon name="search" />
+        <input
+          type="text"
+          role="combobox"
+          aria-expanded="true"
+          aria-controls="choose-list"
+          aria-autocomplete="list"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          placeholder={t('picker.search')}
+        />
+      </label>
+      <ul id="choose-list" role="listbox"></ul>
+      <p hidden>{t('picker.nothing')}</p>
+    </div>
+  </dialog>
+</div>
+
+<script>
+  import { mountPicker } from '../app/practice';
+  import { start } from '../app/start';
+  import { getStore } from '../app/store';
+
+  void start(document.querySelector<HTMLElement>('[data-picker]'), (root, locale) =>
+    mountPicker(root, getStore(), locale),
+  );
+</script>

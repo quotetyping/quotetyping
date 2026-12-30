@@ -1,0 +1,105 @@
+---
+import { translator } from '../i18n';
+
+interface Props {
+  locale: string;
+}
+const { locale } = Astro.props;
+const t = translator(locale);
+---
+
+<section class="test" id="stats" data-locale={locale}>
+  <div class="row toolbar">
+    <select class="field select" id="stats-lang" aria-label={t('stats.language')}></select>
+  </div>
+  <p class="note" id="stats-empty" hidden>
+    {t('stats.empty')}
+  </p>
+
+  <div id="stats-body" hidden>
+    <div class="stat-tiles">
+      <div>
+        <small>{t('stats.tests')}</small>
+        <b data-s="tests"></b>
+      </div>
+      <div>
+        <small>{t('stats.timeTyped')}</small>
+        <b data-s="time"></b>
+      </div>
+      <div>
+        <small data-s="unit-recent"></small>
+        <b data-s="recent"></b>
+      </div>
+      <div>
+        <small data-s="unit-best"></small>
+        <b data-s="best"></b>
+      </div>
+      <div>
+        <small>{t('stats.today')}</small>
+        <b data-s="today"></b>
+      </div>
+      <div data-s="streak-tile">
+        <small>{t('stats.streak')}</small>
+        <b data-s="streak"></b>
+      </div>
+    </div>
+
+    <h2 class="set-title">{t('stats.trend')}</h2>
+    <div data-s="trend"></div>
+    <p class="legend">
+      <span>
+        <i></i>
+        {t('stats.legendSpeed')}
+      </span>
+      <span>
+        <i class="raw"></i>
+        {t('stats.legendAccuracy')}
+      </span>
+      <span data-s="trend-note"></span>
+    </p>
+
+    <h2 class="set-title">{t('stats.keys')}</h2>
+    <div class="seg heat-by" role="radiogroup" aria-label={t('stats.keys')}>
+      <button type="button" role="radio" data-heat="errors" aria-checked="true">
+        {t('stats.heatErrors')}
+      </button>
+      <button type="button" role="radio" data-heat="speed" aria-checked="false">
+        {t('stats.heatSpeed')}
+      </button>
+    </div>
+    <p class="note" data-s="keys-hint"></p>
+    <div class="kb" aria-hidden="true"></div>
+
+    <h2 class="set-title">{t('stats.history')}</h2>
+    <table class="history">
+      <thead>
+        <tr>
+          <th>{t('stats.date')}</th>
+          <th>{t('stats.mode')}</th>
+          <th class="num" data-s="unit-col"></th>
+          <th class="num">{t('stats.accuracy')}</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <div class="row result-actions">
+      <button type="button" class="btn" data-act="more">
+        {t('stats.more')}
+      </button>
+      <button type="button" class="btn" data-act="clear">
+        {t('stats.clear')}
+      </button>
+    </div>
+  </div>
+  <p class="hint">{t('stats.stored')}</p>
+</section>
+
+<script>
+  import { start } from '../app/start';
+  import { getStore } from '../app/store';
+  import { StatsPage } from '../app/stats-page';
+
+  void start(document.getElementById('stats'), (root, locale) =>
+    new StatsPage(root, getStore(), locale).load(),
+  );
+</script>

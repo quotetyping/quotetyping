@@ -1,0 +1,12 @@
+---
+import Page from '../../layouts/Page.astro';
+import TypingTest from '../../components/TypingTest.astro';
+import { localePaths } from '../../i18n/locales';
+
+export const getStaticPaths = localePaths;
+const { locale } = Astro.params;
+---
+
+<Page locale={locale} page="test" section="test">
+  <TypingTest locale={locale} />
+</Page>

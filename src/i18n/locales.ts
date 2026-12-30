@@ -1,0 +1,88 @@
+export interface Locale {
+  id: string;
+  name: string;
+  dir?: 'rtl';
+  draft?: true;
+}
+
+export const LOCALES: Locale[] = [
+  { id: 'en', name: 'English' },
+  { id: 'af', name: 'Afrikaans' },
+  { id: 'az', name: 'Azərbaycanca' },
+  { id: 'id', name: 'Bahasa Indonesia' },
+  { id: 'ms', name: 'Bahasa Melayu' },
+  { id: 'ca', name: 'Català' },
+  { id: 'cs', name: 'Čeština' },
+  { id: 'da', name: 'Dansk' },
+  { id: 'de', name: 'Deutsch' },
+  { id: 'et', name: 'Eesti' },
+  { id: 'es', name: 'Español' },
+  { id: 'fil', name: 'Filipino' },
+  { id: 'fr', name: 'Français' },
+  { id: 'hr', name: 'Hrvatski' },
+  { id: 'is', name: 'Íslenska' },
+  { id: 'it', name: 'Italiano' },
+  { id: 'sw', name: 'Kiswahili' },
+  { id: 'lv', name: 'Latviešu' },
+  { id: 'lt', name: 'Lietuvių' },
+  { id: 'hu', name: 'Magyar' },
+  { id: 'nl', name: 'Nederlands' },
+  { id: 'nb', name: 'Norsk bokmål' },
+  { id: 'uz', name: "O'zbekcha" },
+  { id: 'pl', name: 'Polski' },
+  { id: 'pt-BR', name: 'Português (Brasil)' },
+  { id: 'pt-PT', name: 'Português (Portugal)' },
+  { id: 'ro', name: 'Română' },
+  { id: 'sq', name: 'Shqip' },
+  { id: 'sk', name: 'Slovenčina' },
+  { id: 'sl', name: 'Slovenščina' },
+  { id: 'fi', name: 'Suomi' },
+  { id: 'sv', name: 'Svenska' },
+  { id: 'vi', name: 'Tiếng Việt' },
+  { id: 'tr', name: 'Türkçe' },
+  { id: 'el', name: 'Ελληνικά' },
+  { id: 'be', name: 'Беларуская' },
+  { id: 'bg', name: 'Български' },
+  { id: 'kk', name: 'Қазақша' },
+  { id: 'mk', name: 'Македонски' },
+  { id: 'mn', name: 'Монгол' },
+  { id: 'ru', name: 'Русский' },
+  { id: 'sr', name: 'Српски' },
+  { id: 'uk', name: 'Українська' },
+  { id: 'hy', name: 'Հայերեն' },
+  { id: 'ka', name: 'ქართული' },
+  { id: 'he', name: 'עברית', dir: 'rtl' },
+  { id: 'ar', name: 'العربية', dir: 'rtl' },
+  { id: 'fa', name: 'فارسی', dir: 'rtl' },
+  { id: 'ur', name: 'اردو', dir: 'rtl' },
+  { id: 'hi', name: 'हिन्दी' },
+  { id: 'mr', name: 'मराठी' },
+  { id: 'bn', name: 'বাংলা' },
+  { id: 'gu', name: 'ગુજરાતી' },
+  { id: 'ta', name: 'தமிழ்' },
+  { id: 'te', name: 'తెలుగు' },
+  { id: 'th', name: 'ไทย' },
+  { id: 'ko', name: '한국어' },
+  { id: 'ja', name: '日本語' },
+  { id: 'zh-Hans', name: '简体中文' },
+  { id: 'zh-Hant', name: '繁體中文' },
+];
+
+export const CLOSEST: Record<string, string> = {
+  no: 'nb',
+  'no-NO': 'nb',
+  nn: 'nb',
+  'nn-NO': 'nb',
+  tl: 'fil',
+  'tl-PH': 'fil',
+  'zh-TW': 'zh-Hant',
+  'zh-HK': 'zh-Hant',
+  'zh-MO': 'zh-Hant',
+  'pt-AO': 'pt-PT',
+  'pt-MZ': 'pt-PT',
+  'pt-CV': 'pt-PT',
+};
+
+export const dirOf = (id: string): 'ltr' | 'rtl' => LOCALES.find((l) => l.id === id)?.dir ?? 'ltr';
+
+export const localePaths = () => LOCALES.map((l) => ({ params: { locale: l.id } }));

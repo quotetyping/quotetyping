@@ -1,0 +1,1 @@
+{"lang":"es","name":"Spanish","native":"español","dir":"ltr","layouts":["es-windows","es-419-windows","es-macos","es-macos-extended","es-windows-extended"],"words":[{"tier":200,"file":"words-200.json","count":200},{"tier":1000,"file":"words-1000.json","count":1000},{"tier":5000,"file":"words-5000.json","count":5487}],"texts":{"count":2437}}

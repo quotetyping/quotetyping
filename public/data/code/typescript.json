@@ -1,0 +1,30 @@
+{
+ "language": "typescript",
+ "snippets": [
+  "interface User {\n    id: number;\n    name: string;\n    email?: string;\n}\n\nconst ada: User = { id: 1, name: \"Ada\" };\nconsole.log(ada.email ?? \"no email\");",
+  "type Shape =\n    | { kind: \"circle\"; radius: number }\n    | { kind: \"square\"; side: number };\n\nfunction area(shape: Shape): number {\n    switch (shape.kind) {\n        case \"circle\":\n            return Math.PI * shape.radius ** 2;\n        case \"square\":\n            return shape.side ** 2;\n    }\n}",
+  "function first<T>(items: readonly T[]): T | undefined {\n    return items[0];\n}\n\nconst n = first([1, 2, 3]);\nconst s = first([\"a\", \"b\"]);",
+  "enum Direction {\n    Up = \"UP\",\n    Down = \"DOWN\",\n    Left = \"LEFT\",\n    Right = \"RIGHT\",\n}\n\nconst move: Direction = Direction.Left;",
+  "class Stack<T> {\n    private items: T[] = [];\n\n    push(item: T): void {\n        this.items.push(item);\n    }\n\n    pop(): T | undefined {\n        return this.items.pop();\n    }\n}",
+  "type Settings = {\n    theme: \"dark\" | \"light\";\n    fontSize: number;\n};\n\nfunction update(old: Settings, change: Partial<Settings>): Settings {\n    return { ...old, ...change };\n}",
+  "async function getJson<T>(url: string): Promise<T> {\n    const response = await fetch(url);\n    if (!response.ok) {\n        throw new Error(response.statusText);\n    }\n    return (await response.json()) as T;\n}",
+  "const scores: Record<string, number> = { ann: 12, bob: 7 };\n\nfor (const [name, score] of Object.entries(scores)) {\n    console.log(`${name}: ${score.toFixed(1)}`);\n}",
+  "function isString(value: unknown): value is string {\n    return typeof value === \"string\";\n}\n\nconst mixed: unknown[] = [\"a\", 1, \"b\", null];\nconst strings: string[] = mixed.filter(isString);",
+  "abstract class Animal {\n    constructor(protected readonly name: string) {}\n\n    abstract sound(): string;\n\n    speak(): string {\n        return `${this.name} says ${this.sound()}`;\n    }\n}",
+  "function groupBy<T>(items: T[], key: (item: T) => string) {\n    const groups = new Map<string, T[]>();\n    for (const item of items) {\n        const id = key(item);\n        groups.set(id, [...(groups.get(id) ?? []), item]);\n    }\n    return groups;\n}",
+  "type Point = readonly [x: number, y: number];\n\nconst distance = ([ax, ay]: Point, [bx, by]: Point): number =>\n    Math.hypot(ax - bx, ay - by);\n\nconsole.log(distance([0, 0], [3, 4]));",
+  "const levels = [\"debug\", \"info\", \"error\"] as const;\ntype Level = (typeof levels)[number];\n\nfunction log(level: Level, message: string): void {\n    console.log(`[${level}] ${message}`);\n}",
+  "interface Repository<T extends { id: number }> {\n    find(id: number): Promise<T | null>;\n    save(entity: T): Promise<void>;\n    remove(id: number): Promise<boolean>;\n}",
+  "function pluck<T, K extends keyof T>(items: T[], key: K): T[K][] {\n    return items.map((item) => item[key]);\n}\n\nconst names = pluck([{ name: \"Eve\", age: 30 }], \"name\");",
+  "type Result<T> = { ok: true; value: T } | { ok: false; error: string };\n\nfunction parseAge(input: string): Result<number> {\n    const age = Number(input);\n    return Number.isInteger(age) && age >= 0\n        ? { ok: true, value: age }\n        : { ok: false, error: \"Not an age\" };\n}",
+  "type ReadonlyDeep<T> = {\n    readonly [K in keyof T]: ReadonlyDeep<T[K]>;\n};\n\ntype Config = ReadonlyDeep<{ server: { port: number } }>;",
+  "const input = document.querySelector<HTMLInputElement>(\"#search\");\ninput?.addEventListener(\"input\", () => {\n    const query = input.value.trim();\n    console.log(query.length > 2 ? query : \"too short\");\n});",
+  "class Temperature {\n    constructor(private celsius: number) {}\n\n    get fahrenheit(): number {\n        return (this.celsius * 9) / 5 + 32;\n    }\n\n    set fahrenheit(value: number) {\n        this.celsius = ((value - 32) * 5) / 9;\n    }\n}",
+  "function assertNever(value: never): never {\n    throw new Error(`Unexpected value: ${String(value)}`);\n}\n\ntype Answer = \"yes\" | \"no\";\nconst flip = (a: Answer): Answer => (a === \"yes\" ? \"no\" : \"yes\");",
+  "type EventHandler<T> = (payload: T) => void;\n\nclass Emitter<T> {\n    private handlers = new Set<EventHandler<T>>();\n\n    on(handler: EventHandler<T>): () => void {\n        this.handlers.add(handler);\n        return () => this.handlers.delete(handler);\n    }\n}",
+  "type Book = { title: string; pages: number; read: boolean };\ntype BookPreview = Pick<Book, \"title\">;\ntype NewBook = Omit<Book, \"read\">;\n\nconst preview: BookPreview = { title: \"Emma\" };\nconst draft: NewBook = { title: \"Emma\", pages: 474 };",
+  "function sum(...values: number[]): number {\n    let total = 0;\n    for (const value of values) {\n        total += value;\n    }\n    return total;\n}",
+  "const dates: Date[] = [new Date(2026, 0, 15), new Date(2025, 5, 1)];\ndates.sort((a, b) => a.getTime() - b.getTime());\nconst years = dates.map((d: Date): number => d.getFullYear());",
+  "function format(value: string): string;\nfunction format(value: number): string;\nfunction format(value: string | number): string {\n    return typeof value === \"number\" ? value.toFixed(2) : value.trim();\n}"
+ ]
+}

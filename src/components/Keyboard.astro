@@ -1,0 +1,12 @@
+---
+import { keyboardHtml } from '../app/keyboard';
+import type { Layout } from '../data/types';
+
+interface Props {
+  layout: Layout;
+  next?: string;
+}
+const { layout, next } = Astro.props;
+---
+
+<div class="kb" aria-hidden="true" set:html={keyboardHtml(layout, next)} />

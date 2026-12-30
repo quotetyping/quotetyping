@@ -1,0 +1,30 @@
+{
+ "language": "javascript",
+ "snippets": [
+  "function greet(name) {\n    return `Hello, ${name}!`;\n}\n\nconsole.log(greet(\"world\"));",
+  "const numbers = [3, 1, 4, 1, 5, 9, 2, 6];\nconst evens = numbers.filter((n) => n % 2 === 0);\nconst total = numbers.reduce((sum, n) => sum + n, 0);\nconsole.log(evens, total);",
+  "const button = document.querySelector(\"#save\");\nbutton.addEventListener(\"click\", () => {\n    button.disabled = true;\n    button.textContent = \"Saved\";\n});",
+  "async function loadUser(id) {\n    const response = await fetch(`/api/users/${id}`);\n    if (!response.ok) {\n        throw new Error(`Request failed: ${response.status}`);\n    }\n    return response.json();\n}",
+  "const user = { name: \"Ada\", age: 36, city: \"London\" };\nconst { name, ...rest } = user;\nconst older = { ...user, age: user.age + 1 };\nconsole.log(name, rest, older);",
+  "class Counter {\n    #value = 0;\n\n    increment() {\n        this.#value += 1;\n        return this;\n    }\n\n    get value() {\n        return this.#value;\n    }\n}",
+  "function debounce(callback, delay) {\n    let timer;\n    return (...args) => {\n        clearTimeout(timer);\n        timer = setTimeout(() => callback(...args), delay);\n    };\n}",
+  "const text = \"the cat sat on the mat\";\nconst counts = new Map();\nfor (const word of text.split(\" \")) {\n    counts.set(word, (counts.get(word) ?? 0) + 1);\n}\nconsole.log([...counts].sort((a, b) => b[1] - a[1]));",
+  "function* range(start, end, step = 1) {\n    for (let i = start; i < end; i += step) {\n        yield i;\n    }\n}\n\nconsole.log([...range(0, 10, 3)]);",
+  "const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));\n\nasync function countdown(from) {\n    for (let n = from; n > 0; n--) {\n        console.log(n);\n        await sleep(1000);\n    }\n}",
+  "try {\n    const data = JSON.parse('{\"ok\": true}');\n    console.log(data.ok);\n} catch (error) {\n    console.error(\"Broken JSON:\", error.message);\n}",
+  "const isPalindrome = (text) => {\n    const letters = text.toLowerCase().replace(/[^a-z]/g, \"\");\n    return letters === [...letters].reverse().join(\"\");\n};\n\nconsole.log(isPalindrome(\"Never odd or even\"));",
+  "function memoize(fn) {\n    const cache = new Map();\n    return (key) => {\n        if (!cache.has(key)) {\n            cache.set(key, fn(key));\n        }\n        return cache.get(key);\n    };\n}",
+  "const list = document.createElement(\"ul\");\nfor (const fruit of [\"apple\", \"pear\", \"plum\"]) {\n    const item = document.createElement(\"li\");\n    item.textContent = fruit;\n    list.append(item);\n}\ndocument.body.append(list);",
+  "const params = new URLSearchParams(\"page=2&sort=name\");\nconst page = Number(params.get(\"page\") ?? 1);\nparams.set(\"page\", String(page + 1));\nconsole.log(params.toString());",
+  "const unique = [...new Set([1, 2, 2, 3, 3, 3])];\nconst [first, second, ...others] = unique;\nconsole.log(first, second, others.length);",
+  "export function clamp(value, min, max) {\n    return Math.min(Math.max(value, min), max);\n}\n\nexport const lerp = (a, b, t) => a + (b - a) * t;",
+  "function chunk(items, size) {\n    const result = [];\n    for (let i = 0; i < items.length; i += size) {\n        result.push(items.slice(i, i + size));\n    }\n    return result;\n}",
+  "const price = new Intl.NumberFormat(\"en-US\", {\n    style: \"currency\",\n    currency: \"USD\",\n});\nconsole.log(price.format(1234.5));",
+  "switch (new Date().getDay()) {\n    case 0:\n    case 6:\n        console.log(\"Weekend\");\n        break;\n    default:\n        console.log(\"Back to work\");\n}",
+  "const saved = localStorage.getItem(\"theme\");\nconst theme = saved ?? \"dark\";\ndocument.documentElement.dataset.theme = theme;\nlocalStorage.setItem(\"theme\", theme);",
+  "const tasks = [fetch(\"/a.json\"), fetch(\"/b.json\")];\nconst results = await Promise.allSettled(tasks);\nconst failed = results.filter((r) => r.status === \"rejected\");\nconsole.log(`${failed.length} of ${results.length} failed`);",
+  "const people = [\n    { name: \"Bo\", age: 41 },\n    { name: \"Al\", age: 29 },\n];\npeople.sort((a, b) => a.age - b.age);\nconsole.log(people.map((p) => p.name).join(\", \"));",
+  "function randomInt(min, max) {\n    return Math.floor(Math.random() * (max - min + 1)) + min;\n}\n\nconst dice = Array.from({ length: 5 }, () => randomInt(1, 6));\nconsole.log(dice);",
+  "import { readFile } from \"node:fs/promises\";\n\nconst content = await readFile(\"notes.txt\", \"utf8\");\nconst lines = content.split(\"\\n\").filter(Boolean);\nconsole.log(`${lines.length} lines`);"
+ ]
+}

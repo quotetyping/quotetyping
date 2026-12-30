@@ -1,0 +1,307 @@
+[
+ {
+  "lang": "af",
+  "name": "Afrikaans",
+  "native": "Afrikaans"
+ },
+ {
+  "lang": "ar",
+  "name": "Arabic",
+  "native": "العربية"
+ },
+ {
+  "lang": "az",
+  "name": "Azerbaijani",
+  "native": "azərbaycan"
+ },
+ {
+  "lang": "be",
+  "name": "Belarusian",
+  "native": "беларуская"
+ },
+ {
+  "lang": "bg",
+  "name": "Bulgarian",
+  "native": "български"
+ },
+ {
+  "lang": "bn",
+  "name": "Bangla",
+  "native": "বাংলা"
+ },
+ {
+  "lang": "ca",
+  "name": "Catalan",
+  "native": "català"
+ },
+ {
+  "lang": "cs",
+  "name": "Czech",
+  "native": "čeština"
+ },
+ {
+  "lang": "da",
+  "name": "Danish",
+  "native": "dansk"
+ },
+ {
+  "lang": "de",
+  "name": "German",
+  "native": "Deutsch"
+ },
+ {
+  "lang": "el",
+  "name": "Greek",
+  "native": "Ελληνικά"
+ },
+ {
+  "lang": "en",
+  "name": "English",
+  "native": "English"
+ },
+ {
+  "lang": "eo",
+  "name": "Esperanto",
+  "native": "Esperanto"
+ },
+ {
+  "lang": "es",
+  "name": "Spanish",
+  "native": "español"
+ },
+ {
+  "lang": "et",
+  "name": "Estonian",
+  "native": "eesti"
+ },
+ {
+  "lang": "fa",
+  "name": "Persian",
+  "native": "فارسی"
+ },
+ {
+  "lang": "fi",
+  "name": "Finnish",
+  "native": "suomi"
+ },
+ {
+  "lang": "fil",
+  "name": "Filipino",
+  "native": "Filipino"
+ },
+ {
+  "lang": "fr",
+  "name": "French",
+  "native": "français"
+ },
+ {
+  "lang": "gu",
+  "name": "Gujarati",
+  "native": "ગુજરાતી"
+ },
+ {
+  "lang": "he",
+  "name": "Hebrew",
+  "native": "עברית"
+ },
+ {
+  "lang": "hi",
+  "name": "Hindi",
+  "native": "हिन्दी"
+ },
+ {
+  "lang": "hr",
+  "name": "Croatian",
+  "native": "hrvatski"
+ },
+ {
+  "lang": "hu",
+  "name": "Hungarian",
+  "native": "magyar"
+ },
+ {
+  "lang": "hy",
+  "name": "Armenian",
+  "native": "հայերեն"
+ },
+ {
+  "lang": "id",
+  "name": "Indonesian",
+  "native": "Indonesia"
+ },
+ {
+  "lang": "is",
+  "name": "Icelandic",
+  "native": "íslenska"
+ },
+ {
+  "lang": "it",
+  "name": "Italian",
+  "native": "italiano"
+ },
+ {
+  "lang": "ja",
+  "name": "Japanese",
+  "native": "日本語"
+ },
+ {
+  "lang": "ka",
+  "name": "Georgian",
+  "native": "ქართული"
+ },
+ {
+  "lang": "kk",
+  "name": "Kazakh",
+  "native": "қазақ тілі"
+ },
+ {
+  "lang": "ko",
+  "name": "Korean",
+  "native": "한국어"
+ },
+ {
+  "lang": "la",
+  "name": "Latin",
+  "native": "Latin"
+ },
+ {
+  "lang": "lt",
+  "name": "Lithuanian",
+  "native": "lietuvių"
+ },
+ {
+  "lang": "lv",
+  "name": "Latvian",
+  "native": "latviešu"
+ },
+ {
+  "lang": "mk",
+  "name": "Macedonian",
+  "native": "македонски"
+ },
+ {
+  "lang": "mn",
+  "name": "Mongolian",
+  "native": "монгол"
+ },
+ {
+  "lang": "mr",
+  "name": "Marathi",
+  "native": "मराठी"
+ },
+ {
+  "lang": "ms",
+  "name": "Malay",
+  "native": "Melayu"
+ },
+ {
+  "lang": "nb",
+  "name": "Norwegian Bokmål",
+  "native": "norsk bokmål"
+ },
+ {
+  "lang": "nl",
+  "name": "Dutch",
+  "native": "Nederlands"
+ },
+ {
+  "lang": "pl",
+  "name": "Polish",
+  "native": "polski"
+ },
+ {
+  "lang": "pt",
+  "name": "Portuguese",
+  "native": "português"
+ },
+ {
+  "lang": "ro",
+  "name": "Romanian",
+  "native": "română"
+ },
+ {
+  "lang": "ru",
+  "name": "Russian",
+  "native": "русский"
+ },
+ {
+  "lang": "sk",
+  "name": "Slovak",
+  "native": "slovenčina"
+ },
+ {
+  "lang": "sl",
+  "name": "Slovenian",
+  "native": "slovenščina"
+ },
+ {
+  "lang": "sq",
+  "name": "Albanian",
+  "native": "shqip"
+ },
+ {
+  "lang": "sr",
+  "name": "Serbian",
+  "native": "српски"
+ },
+ {
+  "lang": "sv",
+  "name": "Swedish",
+  "native": "svenska"
+ },
+ {
+  "lang": "sw",
+  "name": "Swahili",
+  "native": "Kiswahili"
+ },
+ {
+  "lang": "ta",
+  "name": "Tamil",
+  "native": "தமிழ்"
+ },
+ {
+  "lang": "te",
+  "name": "Telugu",
+  "native": "తెలుగు"
+ },
+ {
+  "lang": "th",
+  "name": "Thai",
+  "native": "ไทย"
+ },
+ {
+  "lang": "tr",
+  "name": "Turkish",
+  "native": "Türkçe"
+ },
+ {
+  "lang": "uk",
+  "name": "Ukrainian",
+  "native": "українська"
+ },
+ {
+  "lang": "ur",
+  "name": "Urdu",
+  "native": "اردو"
+ },
+ {
+  "lang": "uz",
+  "name": "Uzbek",
+  "native": "o‘zbek"
+ },
+ {
+  "lang": "vi",
+  "name": "Vietnamese",
+  "native": "Tiếng Việt"
+ },
+ {
+  "lang": "zh",
+  "name": "Chinese",
+  "native": "中文"
+ },
+ {
+  "lang": "zh-Hant",
+  "name": "Traditional Chinese",
+  "native": "繁體中文"
+ }
+]

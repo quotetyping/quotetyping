@@ -1,0 +1,47 @@
+---
+import { translator } from '../i18n';
+import { WALLETS } from '../site';
+
+interface Props {
+  locale: string;
+}
+const t = translator(Astro.props.locale);
+---
+
+<ul class="wallets">
+  {WALLETS.map((w) => (
+    <li>
+      <div>
+        <b>{w.coin}</b> <small>{t('support.network', { network: w.network })}</small>
+      </div>
+      <code dir="ltr">{w.address}</code>
+      <button
+        type="button"
+        class="btn"
+        data-copy={w.address}
+        data-done={t('support.copied')}
+        data-failed={t('support.copyFailed')}
+        aria-label={t('support.copyOf', { coin: w.coin })}
+      >
+        {t('support.copy')}
+      </button>
+      <span role="status"></span>
+    </li>
+  ))}
+</ul>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy]'))
+    button.addEventListener('click', async () => {
+      const { copy = '', done = '', failed = '' } = button.dataset;
+      const status = button.nextElementSibling as HTMLElement;
+      try {
+        await navigator.clipboard.writeText(copy);
+        status.textContent = done;
+      } catch {
+        // No clipboard: select the address, so that it can be copied by hand.
+        status.textContent = failed;
+        getSelection()?.selectAllChildren(button.previousElementSibling as HTMLElement);
+      }
+    });
+</script>

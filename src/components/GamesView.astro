@@ -1,0 +1,67 @@
+---
+import { translator } from '../i18n';
+import PracticePicker from './PracticePicker.astro';
+
+interface Props {
+  locale: string;
+}
+const { locale } = Astro.props;
+const t = translator(locale);
+const games = [
+  { id: 'falling', title: t('falling.title'), text: t('falling.about') },
+  { id: 'race', title: t('race.title'), text: t('race.about') },
+];
+const words = [
+  [10, 12, 14],
+  [44, 34, 18],
+  [72, 16, 12],
+  [22, 58, 16],
+  [62, 70, 14],
+];
+---
+
+<div id="games" data-locale={locale}>
+  <div class="row toolbar picker-row">
+    <PracticePicker locale={locale} />
+  </div>
+  <div class="cards games">
+    {games.map((g) => (
+      <a class="card game" href={`/${locale}/games/${g.id}/`}>
+        <span class={`art art-${g.id}`} aria-hidden="true">
+          {g.id === 'falling' ? (
+            <>
+              {words.map(([x, y, w], i) => (
+                <i
+                  class={i === 1 ? 'on' : ''}
+                  style={`inset-inline-start:${x}%;top:${y}%;width:${w}%`}
+                />
+              ))}
+              <b class="ground" />
+            </>
+          ) : (
+            <>
+              <i class="lane you" />
+              <i class="lane ghost" />
+            </>
+          )}
+        </span>
+        <span class="about">
+          <strong>{g.title}</strong>
+          <small>{g.text}</small>
+          <span class="best" data-best={g.id} />
+          <span class="btn pri">{t('falling.start')}</span>
+        </span>
+      </a>
+    ))}
+  </div>
+</div>
+
+<script>
+  import { GamesList } from '../app/games-page';
+  import { start } from '../app/start';
+  import { getStore } from '../app/store';
+
+  void start(document.getElementById('games'), (root, locale) =>
+    new GamesList(root, getStore(), locale).load(),
+  );
+</script>
